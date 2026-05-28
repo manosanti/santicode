@@ -1,0 +1,113 @@
+{
+  "header": {
+    "bookCall": "Book a call"
+  },
+  "hero": {
+    "availableForWork": "AVAILABLE FOR WORK",
+    "greeting": "Hi, I'm a",
+    "role": "product designer.",
+    "description": "I have 11 years of experience working on useful and mindful products together with startups and known brands",
+    "contactUs": "Contact Us",
+    "name": "Cozydiadora",
+    "location": "Jakarta, Indonesia",
+    "framerExpert": "FRAMER EXPERT",
+    "hourlyRate": "$150 - $300/HR",
+    "brandsTitle": "The most recent brands",
+    "brandsSubtitle": "I happily worked with <3"
+  },
+  "mission": {
+    "text": "My mission is to assist startups and enterprises in creating an emotional bond between their products and satisfied, engaged customers."
+  },
+  "services": {
+    "title": "How Can I Assist You?",
+    "items": [
+      {
+        "title": "UI Design",
+        "description": "We create intuitive, visually appealing interfaces that enhance user experience and navigation, ensuring your app is both beautiful and functional across all devices.",
+        "number": "01"
+      },
+      {
+        "title": "Development",
+        "description": "Our team builds reliable, scalable solutions, delivering clean code that powers websites and mobile apps with top-notch performance and security.",
+        "number": "02"
+      },
+      {
+        "title": "Graphic Design",
+        "description": "We design responsive, user-friendly websites that blend aesthetics with functionality, providing a seamless experience across devices and reflecting your brand's identity.",
+        "number": "03"
+      },
+      {
+        "title": "Branding",
+        "description": "We craft memorable brand identities, from logos to complete strategies, ensuring consistency and a strong connection with your audience across all platforms.",
+        "number": "04"
+      }
+    ]
+  },
+  "work": {
+    "title": "Selected work",
+    "seeAll": "See All",
+    "projects": [
+      {
+        "title": "DIGITAL AGENCY",
+        "year": "2021",
+        "tags": ["UI DESIGN", "MOBILE DEV"],
+        "image": "/images/projects/digital-agency.jpg",
+        "featured": true
+      },
+      {
+        "title": "ZENPOINT",
+        "year": "2024",
+        "tags": ["UI DESIGN", "WEB DEV"],
+        "image": "/images/projects/zenpoint.jpg",
+        "featured": false
+      },
+      {
+        "title": "PAYU",
+        "year": "2024",
+        "tags": ["UI DESIGN", "WEB DEV"],
+        "image": "/images/projects/payu.jpg",
+        "featured": false
+      }
+    ]
+  },
+  "experience": {
+    "title": "Wanna see my experience?",
+    "cta": "Book a call",
+    "items": [
+      {
+        "company": "Google",
+        "role": "Full-time UI designer at Google",
+        "period": "2016-2019"
+      },
+      {
+        "company": "grammarly",
+        "role": "Part-time Developer designer at Grammarly",
+        "period": "2016-2019"
+      },
+      {
+        "company": "airbnb",
+        "role": "Full-time UI designer at airbnb",
+        "period": "2016-2019"
+      }
+    ]
+  },
+  "connect": {
+    "title": "Let's connect and chat",
+    "email": "HELLO@COZY.COM",
+    "followMe": "FOLLOW ME!",
+    "socials": ["INSTAGRAM", "DRIBBBLE", "BEHANCE", "LINKEDIN"]
+  },
+  "contact": {
+    "title": "Contact with me to sizzle your project",
+    "subtitle": "Feel free to contact me if having any questions. I'm available for new projects or just for chatting.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Work Description...",
+    "submit": "Submit"
+  },
+  "footer": {
+    "brand": "COZYDIADORA",
+    "copyright": "©2024",
+    "cta": "Book a call"
+  }
+}

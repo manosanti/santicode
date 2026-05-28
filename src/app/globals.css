@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #e8e8e8;
+  --color-foreground: #1a1a1a;
+  --color-surface: rgba(255, 255, 255, 0.45);
+  --color-surface-solid: #f5f5f5;
+  --color-surface-card: rgba(255, 255, 255, 0.55);
+  --color-accent: rgba(198, 240, 225, 0.6);
+  --color-accent-blue: rgba(214, 238, 255, 0.6);
+  --color-glass: rgba(255, 255, 255, 0.35);
+  --color-glass-border: rgba(255, 255, 255, 0.45);
+  --color-glass-strong: rgba(255, 255, 255, 0.55);
+  --font-sans: var(--font-inter);
+}
+
+body {
+  background: linear-gradient(135deg, #dbeafe 0%, #e8e8e8 30%, #fce7f3 60%, #e0e7ff 100%);
+  background-attachment: fixed;
+  color: var(--color-foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-[4px] backdrop-saturate-[180%];
+    background: var(--color-glass);
+    border: 1px solid var(--color-glass-border);
+  }
+
+  .glass-strong {
+    @apply backdrop-blur-[4px] backdrop-saturate-[180%];
+    background: var(--color-glass-strong);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .glass-card {
+    @apply backdrop-blur-[4px] backdrop-saturate-[180%];
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  .glass-accent {
+    @apply backdrop-blur-[4px] backdrop-saturate-[180%];
+    background: rgba(198, 240, 225, 0.45);
+    border: 1px solid rgba(198, 240, 225, 0.5);
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.03),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  .glass-input {
+    @apply backdrop-blur-[4px] backdrop-saturate-[180%];
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+}
