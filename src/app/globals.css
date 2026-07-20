@@ -1,61 +1,154 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #e8e8e8;
-  --color-foreground: #1a1a1a;
-  --color-surface: rgba(255, 255, 255, 0.45);
-  --color-surface-solid: #f5f5f5;
-  --color-surface-card: rgba(255, 255, 255, 0.55);
-  --color-accent: rgba(198, 240, 225, 0.6);
-  --color-accent-blue: rgba(214, 238, 255, 0.6);
-  --color-glass: rgba(255, 255, 255, 0.35);
-  --color-glass-border: rgba(255, 255, 255, 0.45);
-  --color-glass-strong: rgba(255, 255, 255, 0.55);
-  --font-sans: var(--font-inter);
+  --color-page: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-chip: var(--chip);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-ink: var(--ok-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-ok-line: var(--ok-line);
+
+  --shadow-soft: var(--shadow);
+  --shadow-hover: var(--shadow-lg);
+
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-mono);
+
+  --animate-fade-up: fadeUp 0.6s ease both;
+  --animate-pulse-ring: pulse 2.2s infinite;
+  --animate-blur-in: blurIn 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
-body {
-  background: linear-gradient(135deg, #dbeafe 0%, #e8e8e8 30%, #fce7f3 60%, #e0e7ff 100%);
-  background-attachment: fixed;
-  color: var(--color-foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  min-height: 100vh;
+:root {
+  --bg: #f7f5f2;
+  --surface: #ffffff;
+  --ink: #211f1c;
+  --muted: #6d6a63;
+  --faint: #9a958c;
+  --line: #ece7df;
+  --chip: #f1ede6;
+  --accent: #e8543a;
+  --accent-ink: #c0402a;
+  --accent-soft: #fbe7e1;
+  --ok: #2f8f52;
+  --ok-ink: #2f8f52;
+  --ok-soft: rgba(47, 143, 82, 0.1);
+  --ok-line: rgba(47, 143, 82, 0.35);
+  --shadow: 0 4px 20px rgba(40, 30, 20, 0.06);
+  --shadow-lg: 0 16px 44px rgba(40, 30, 20, 0.12);
 }
 
-@layer components {
-  .glass {
-    @apply backdrop-blur-[4px] backdrop-saturate-[180%];
-    background: var(--color-glass);
-    border: 1px solid var(--color-glass-border);
+[data-theme="dark"] {
+  --bg: #161310;
+  --surface: #211d18;
+  --ink: #f3efe8;
+  --muted: #a49f96;
+  --faint: #726d64;
+  --line: #2f2a22;
+  --chip: #262019;
+  --accent: #f2694f;
+  --accent-ink: #f7a78d;
+  --accent-soft: #31201a;
+  --ok: #5cc47e;
+  --ok-ink: #7ad196;
+  --ok-soft: rgba(47, 143, 82, 0.16);
+  --ok-line: rgba(92, 196, 126, 0.4);
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 44px rgba(0, 0, 0, 0.5);
+}
+
+/* Kept in @layer base so Tailwind's transition-* utilities (in the utilities
+   layer) win — otherwise this catch-all would strip transform/shadow from every
+   hover, since unlayered rules override layered ones. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
   }
 
-  .glass-strong {
-    @apply backdrop-blur-[4px] backdrop-saturate-[180%];
-    background: var(--color-glass-strong);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-jakarta), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
   }
 
-  .glass-card {
-    @apply backdrop-blur-[4px] backdrop-saturate-[180%];
-    background: rgba(255, 255, 255, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    box-shadow:
-      0 4px 24px rgba(0, 0, 0, 0.04),
-      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  [data-theme] * {
+    transition:
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      color 0.35s ease;
   }
 
-  .glass-accent {
-    @apply backdrop-blur-[4px] backdrop-saturate-[180%];
-    background: rgba(198, 240, 225, 0.45);
-    border: 1px solid rgba(198, 240, 225, 0.5);
-    box-shadow:
-      0 4px 24px rgba(0, 0, 0, 0.03),
-      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  a:hover {
+    opacity: 0.85;
   }
 
-  .glass-input {
-    @apply backdrop-blur-[4px] backdrop-saturate-[180%];
-    background: rgba(255, 255, 255, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+  ::selection {
+    background: var(--accent);
+    color: #fff;
   }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(47, 143, 82, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(47, 143, 82, 0);
+  }
+}
+
+@keyframes blurIn {
+  from {
+    opacity: 0;
+    filter: blur(9px);
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+/* Subtle warm ambient wash so the flat background isn't "pure" — a few very
+   low-opacity radial gradients in the theme accent/amber. Recolors per theme. */
+.page-glow {
+  background:
+    radial-gradient(
+      48% 38% at 12% 6%,
+      color-mix(in srgb, var(--accent) 9%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      42% 34% at 88% 20%,
+      color-mix(in srgb, #f0a24a 8%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      55% 45% at 50% 96%,
+      color-mix(in srgb, var(--accent) 7%, transparent),
+      transparent 72%
+    );
 }

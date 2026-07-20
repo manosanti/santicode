@@ -1,42 +1,42 @@
 import type { Dictionary } from "@/i18n";
-import { Button } from "../ui/button";
 
 interface ContactProps {
   dictionary: Dictionary;
 }
 
 export function Contact({ dictionary }: ContactProps) {
-  return (
-    <section className="px-8 lg:px-16 py-12 lg:py-16">
-      <div className="rounded-2xl bg-gradient-to-br from-purple-100/60 via-white/40 to-purple-200/40 border border-white/50 p-8 lg:p-12">
-        <div className="max-w-2xl mx-auto flex flex-col items-center gap-6 text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold">
-            {dictionary.contact.title}
-          </h2>
-          <p className="text-sm text-foreground/50 max-w-lg">
-            {dictionary.contact.subtitle}
-          </p>
+  const { contact, hero } = dictionary;
+  const mailto = `mailto:${contact.email}`;
 
-          <form className="w-full flex flex-col gap-4 mt-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <input
-                type="text"
-                placeholder={dictionary.contact.name}
-                className="glass-input rounded-xl px-5 py-3.5 text-sm outline-none focus:border-foreground/20 transition-colors placeholder:text-foreground/35"
-              />
-              <input
-                type="email"
-                placeholder={dictionary.contact.email}
-                className="glass-input rounded-xl px-5 py-3.5 text-sm outline-none focus:border-foreground/20 transition-colors placeholder:text-foreground/35"
-              />
-            </div>
-            <textarea
-              placeholder={dictionary.contact.message}
-              rows={5}
-              className="glass-input rounded-xl px-5 py-3.5 text-sm outline-none focus:border-foreground/20 transition-colors resize-none placeholder:text-foreground/35"
-            />
-            <Button className="w-full">{dictionary.contact.submit}</Button>
-          </form>
+  return (
+    <section id="contact" className="scroll-mt-[88px] pt-[70px] pb-[30px]">
+      <div className="relative overflow-hidden rounded-[26px] bg-accent p-[clamp(38px,6vw,74px)] text-white">
+        <div className="pointer-events-none absolute -bottom-20 -right-10 h-80 w-80 rounded-full bg-white/10" />
+        <div className="relative">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/[0.16] px-[13px] py-1.5 font-mono text-[12px] text-white">
+            <span className="h-[7px] w-[7px] rounded-full bg-[#c9f5d5]" />
+            {hero.available}
+          </div>
+          <h2 className="max-w-[16ch] text-[clamp(30px,4.4vw,52px)] font-extrabold leading-[1.04] tracking-[-0.03em]">
+            {contact.title}
+          </h2>
+          <p className="mt-5 max-w-[50ch] text-[17px] leading-[1.55] text-white/[0.88]">
+            {contact.subtitle}
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-[13px]">
+            <a
+              href={mailto}
+              className="rounded-xl bg-white px-7 py-[15px] text-[15px] font-bold text-accent-ink transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-hover"
+            >
+              {contact.cta}
+            </a>
+            <a
+              href={mailto}
+              className="font-mono text-[14.5px] text-white hover:opacity-90"
+            >
+              {contact.email}
+            </a>
+          </div>
         </div>
       </div>
     </section>

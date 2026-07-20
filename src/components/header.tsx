@@ -1,40 +1,59 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import type { Dictionary } from "@/i18n";
-import { Button } from "./ui/button";
+import type { Dictionary, Locale } from "@/i18n";
+import { LangSwitch } from "./lang-switch";
+import { ThemeToggle } from "./theme/theme-toggle";
 
 interface HeaderProps {
   dictionary: Dictionary;
+  locale: Locale;
 }
 
-export function Header({ dictionary }: HeaderProps) {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+export function Header({ dictionary, locale }: HeaderProps) {
+  const { brand, nav } = dictionary;
 
   return (
     <header
-      className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between px-6 py-3 rounded-full transition-all duration-300 ${
-        scrolled
-          ? "glass-strong shadow-lg w-[min(90vw,800px)]"
-          : "glass w-[min(92vw,860px)]"
-      }`}
+      className="sticky top-0 z-50 flex items-center justify-between border-b border-line py-[22px] backdrop-blur-[12px]"
+      style={{ background: "color-mix(in srgb, var(--bg) 82%, transparent)" }}
     >
-      <div className="flex items-center gap-2.5">
-        <div className="w-8 h-8 bg-foreground/90 rounded-full flex items-center justify-center">
-          <span className="text-white text-sm font-bold">C</span>
+      <div className="flex items-center gap-[11px]">
+        <div className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-accent text-[15px] font-extrabold text-white">
+          {brand.initials}
         </div>
-        <span className="text-sm font-semibold tracking-widest uppercase">
-          Cozydiadora
+        <span className="text-[15px] font-bold tracking-[-0.01em]">
+          {brand.name}
         </span>
       </div>
 
-      <Button size="sm">{dictionary.header.bookCall}</Button>
+      <nav className="flex items-center gap-[22px]">
+        <a
+          href="#services"
+          className="hidden text-[14.5px] font-semibold text-muted hover:text-accent-ink sm:inline"
+        >
+          {nav.services}
+        </a>
+        <a
+          href="#work"
+          className="hidden text-[14.5px] font-semibold text-muted hover:text-accent-ink sm:inline"
+        >
+          {nav.work}
+        </a>
+        <a
+          href="#about"
+          className="hidden text-[14.5px] font-semibold text-muted hover:text-accent-ink sm:inline"
+        >
+          {nav.about}
+        </a>
+
+        <LangSwitch locale={locale} />
+        <ThemeToggle />
+
+        <a
+          href="#contact"
+          className="rounded-[10px] bg-ink px-[17px] py-2.5 text-[14px] font-bold text-page hover:opacity-90"
+        >
+          {nav.cta}
+        </a>
+      </nav>
     </header>
   );
 }

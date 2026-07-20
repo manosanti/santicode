@@ -1,27 +1,34 @@
 import type { Dictionary } from "@/i18n";
-import { Button } from "../ui/button";
 
 interface FooterProps {
   dictionary: Dictionary;
 }
 
+const SOCIALS = [
+  { label: "LinkedIn", href: "#" },
+  { label: "GitHub", href: "#" },
+  { label: "Behance", href: "#" },
+];
+
 export function Footer({ dictionary }: FooterProps) {
+  const { brand, footer } = dictionary;
+
   return (
-    <footer className="flex items-center justify-between px-8 lg:px-16 py-6">
-      <div className="flex items-center gap-2.5">
-        <div className="w-7 h-7 bg-foreground/90 rounded-full flex items-center justify-center">
-          <span className="text-white text-xs font-bold">C</span>
-        </div>
-        <span className="text-xs font-semibold tracking-widest uppercase">
-          {dictionary.footer.brand}
-        </span>
-      </div>
-
-      <span className="text-sm text-foreground/40">
-        {dictionary.footer.copyright}
+    <footer className="mt-[30px] flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8 pb-12">
+      <span className="text-[14px] text-faint">
+        © 2026 {brand.name} — {footer.role}
       </span>
-
-      <Button size="sm">{dictionary.footer.cta}</Button>
+      <div className="flex gap-5">
+        {SOCIALS.map((s) => (
+          <a
+            key={s.label}
+            href={s.href}
+            className="font-mono text-[13px] text-muted hover:text-accent-ink"
+          >
+            {s.label}
+          </a>
+        ))}
+      </div>
     </footer>
   );
 }

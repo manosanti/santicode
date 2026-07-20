@@ -1,113 +1,131 @@
 {
-  "header": {
-    "bookCall": "Agende uma call"
+  "brand": {
+    "initials": "LS",
+    "name": "Lucas Santiago"
+  },
+  "nav": {
+    "services": "Serviços",
+    "work": "Projetos",
+    "about": "Sobre",
+    "cta": "Agende uma conversa"
   },
   "hero": {
-    "availableForWork": "DISPONÍVEL PARA TRABALHO",
-    "greeting": "Olá, eu sou um",
-    "role": "product designer.",
-    "description": "Tenho 11 anos de experiência trabalhando em produtos úteis e conscientes junto com startups e marcas conhecidas",
-    "contactUs": "Entre em contato",
-    "name": "Cozydiadora",
-    "location": "Jakarta, Indonésia",
-    "framerExpert": "FRAMER EXPERT",
-    "hourlyRate": "$150 - $300/HR",
-    "brandsTitle": "As marcas mais recentes",
-    "brandsSubtitle": "com as quais trabalhei feliz <3"
+    "available": "DISPONÍVEL PARA PROJETOS",
+    "title": "Sistemas que eliminam trabalho manual e geram resultado.",
+    "subtitle": "Sou desenvolvedor front-end (Angular e React + TypeScript) com visão de produto. Cuido do começo ao fim: do protótipo no Figma até a solução rodando em produção.",
+    "cta1": "Vamos conversar",
+    "cta2": "Ver projetos",
+    "cardTitle": "Disponível agora",
+    "cardSub": "resposta em ~24h",
+    "photoAlt": "Foto de Lucas Santiago"
   },
-  "mission": {
-    "text": "Minha missão é ajudar startups e empresas a criar um vínculo emocional entre seus produtos e clientes satisfeitos e engajados."
+  "stats": [
+    { "big": "Desde 2023", "label": "construindo sistemas" },
+    { "big": "Figma → Produção", "label": "ciclo completo, sozinho" },
+    { "big": "Angular · React", "label": "stack principal" }
+  ],
+  "stack": {
+    "label": "Stack técnica"
   },
   "services": {
-    "title": "Como posso te ajudar?",
+    "title": "Como eu posso te ajudar",
+    "subtitle": "Clique em um serviço para ver o detalhe. Da ideia à entrega — sem intermediários.",
     "items": [
       {
-        "title": "UI Design",
-        "description": "Criamos interfaces intuitivas e visualmente atraentes que aprimoram a experiência do usuário e a navegação, garantindo que seu app seja bonito e funcional em todos os dispositivos.",
-        "number": "01"
+        "num": "01",
+        "title": "Sistemas do zero",
+        "detail": "Projeto e desenvolvo sistemas corporativos completos — da arquitetura ao deploy. Você não precisa contratar designer, dev e integrador separados: eu cuido do ciclo inteiro.",
+        "deliver": "Entrega: sistema em produção, testado e documentado."
       },
       {
-        "title": "Desenvolvimento",
-        "description": "Nossa equipe constrói soluções confiáveis e escaláveis, entregando código limpo que alimenta websites e apps mobile com performance e segurança de ponta.",
-        "number": "02"
+        "num": "02",
+        "title": "Automação com IA",
+        "detail": "Integro IA (OCR, GPT) para eliminar tarefas repetitivas — leitura de documentos, preenchimento de dados, classificação. O que hoje toma horas passa a rodar sozinho.",
+        "deliver": "Entrega: fluxo automatizado com ganho de tempo mensurável."
       },
       {
-        "title": "Design Gráfico",
-        "description": "Projetamos websites responsivos e amigáveis que combinam estética com funcionalidade, proporcionando uma experiência perfeita em todos os dispositivos e refletindo a identidade da sua marca.",
-        "number": "03"
+        "num": "03",
+        "title": "Interfaces complexas",
+        "detail": "Pego telas densas e confusas — inclusive integrações SAP — e transformo em interfaces rápidas, claras e fáceis de operar, sem perder nenhuma função.",
+        "deliver": "Entrega: interface refatorada, mais rápida de usar."
       },
       {
-        "title": "Branding",
-        "description": "Criamos identidades de marca memoráveis, desde logos até estratégias completas, garantindo consistência e uma conexão forte com seu público em todas as plataformas.",
-        "number": "04"
+        "num": "04",
+        "title": "Arquitetura escalável",
+        "detail": "Escrevo código limpo, testado (TDD) e documentado, pensado para crescer junto com o seu negócio, sem virar uma bola de neve de retrabalho.",
+        "deliver": "Entrega: base sólida que aguenta o crescimento."
       }
     ]
   },
   "work": {
-    "title": "Trabalhos selecionados",
-    "seeAll": "Ver todos",
+    "title": "Projetos selecionados",
+    "cta": "Ver todos os projetos",
     "projects": [
       {
-        "title": "DIGITAL AGENCY",
-        "year": "2021",
-        "tags": ["UI DESIGN", "MOBILE DEV"],
-        "image": "/images/projects/digital-agency.jpg",
-        "featured": true
+        "shot": "imagem do projeto",
+        "year": "2024",
+        "name": "Sistema de Gestão Operacional",
+        "desc": "Automação de um fluxo 100% manual, reduzindo o ciclo operacional e liberando a equipe para o que importa.",
+        "tags": ["Angular", "Automação IA"]
       },
       {
-        "title": "ZENPOINT",
+        "shot": "imagem do projeto",
         "year": "2024",
-        "tags": ["UI DESIGN", "WEB DEV"],
-        "image": "/images/projects/zenpoint.jpg",
-        "featured": false
+        "name": "Portal Corporativo",
+        "desc": "Interface unificada para dados dispersos em várias planilhas, com foco em performance e clareza.",
+        "tags": ["React", "TypeScript"]
       },
       {
-        "title": "PAYU",
-        "year": "2024",
-        "tags": ["UI DESIGN", "WEB DEV"],
-        "image": "/images/projects/payu.jpg",
-        "featured": false
+        "shot": "imagem do projeto",
+        "year": "2023",
+        "name": "Refatoração de Fluxo SAP",
+        "desc": "Redesenho de uma tela crítica de SAP em uma experiência moderna, muito mais rápida de operar.",
+        "tags": ["Angular", "UX"]
       }
     ]
   },
-  "experience": {
-    "title": "Quer ver minha experiência?",
-    "cta": "Agende uma call",
-    "items": [
+  "process": {
+    "title": "Como eu trabalho",
+    "steps": [
       {
-        "company": "Google",
-        "role": "UI designer full-time na Google",
-        "period": "2016-2019"
+        "num": "01",
+        "title": "Descoberta",
+        "desc": "Entendo o problema real e o impacto no negócio antes de escrever qualquer código."
       },
       {
-        "company": "grammarly",
-        "role": "Developer designer part-time na Grammarly",
-        "period": "2016-2019"
+        "num": "02",
+        "title": "Protótipo",
+        "desc": "Valido a solução no Figma para alinhar expectativas cedo e evitar retrabalho."
       },
       {
-        "company": "airbnb",
-        "role": "UI designer full-time na airbnb",
-        "period": "2016-2019"
+        "num": "03",
+        "title": "Desenvolvimento",
+        "desc": "Código limpo, testado e com performance — Angular ou React + TypeScript."
+      },
+      {
+        "num": "04",
+        "title": "Integração & Deploy",
+        "desc": "Integro serviços externos, faço deploy e acompanho a solução em produção."
       }
     ]
   },
-  "connect": {
-    "title": "Vamos conectar e conversar",
-    "email": "HELLO@COZY.COM",
-    "followMe": "ME SIGA!",
-    "socials": ["INSTAGRAM", "DRIBBBLE", "BEHANCE", "LINKEDIN"]
+  "about": {
+    "label": "Sobre mim",
+    "title": "Transformar problemas complexos em sistemas que funcionam e escalam.",
+    "body": "Desde 2023 desenvolvo sistemas corporativos que reduzem ciclos operacionais e facilitam o trabalho das pessoas. Quando recebo uma demanda, não entrego só código — entrego a solução completa. Formado em Análise e Desenvolvimento de Sistemas.",
+    "diffs": [
+      { "n": "1", "t": "Projeto e desenvolvo sistemas do zero, do design à implementação." },
+      { "n": "2", "t": "Experiência real com automação via IA (Azure OCR, GPT via Groq LPU)." },
+      { "n": "3", "t": "Visão de produto: penso em fluxo do usuário, performance e manutenibilidade." }
+    ]
   },
   "contact": {
-    "title": "Entre em contato para impulsionar seu projeto",
-    "subtitle": "Sinta-se à vontade para me contatar se tiver alguma dúvida. Estou disponível para novos projetos ou apenas para conversar.",
-    "name": "Nome",
-    "email": "Email",
-    "message": "Descrição do trabalho...",
-    "submit": "Enviar"
+    "title": "Vamos tirar seu projeto do papel.",
+    "subtitle": "Tem uma ideia ou um processo que precisa melhorar? Me manda uma mensagem — respondo rápido e sem enrolação.",
+    "cta": "Enviar mensagem",
+    "email": "seu@email.com"
   },
   "footer": {
-    "brand": "COZYDIADORA",
-    "copyright": "©2024",
-    "cta": "Agende uma call"
+    "role": "Desenvolvedor Front-End"
   }
 }
