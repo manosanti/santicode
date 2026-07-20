@@ -1,113 +1,131 @@
 {
-  "header": {
-    "bookCall": "Book a call"
+  "brand": {
+    "initials": "LS",
+    "name": "Lucas Santiago"
+  },
+  "nav": {
+    "services": "Services",
+    "work": "Work",
+    "about": "About",
+    "cta": "Book a call"
   },
   "hero": {
-    "availableForWork": "AVAILABLE FOR WORK",
-    "greeting": "Hi, I'm a",
-    "role": "product designer.",
-    "description": "I have 11 years of experience working on useful and mindful products together with startups and known brands",
-    "contactUs": "Contact Us",
-    "name": "Cozydiadora",
-    "location": "Jakarta, Indonesia",
-    "framerExpert": "FRAMER EXPERT",
-    "hourlyRate": "$150 - $300/HR",
-    "brandsTitle": "The most recent brands",
-    "brandsSubtitle": "I happily worked with <3"
+    "available": "AVAILABLE FOR PROJECTS",
+    "title": "Systems that remove manual work and deliver results.",
+    "subtitle": "I'm a front-end developer (Angular and React + TypeScript) with a product mindset. I handle the full cycle: from the Figma prototype to the solution running in production.",
+    "cta1": "Let's talk",
+    "cta2": "View work",
+    "cardTitle": "Available now",
+    "cardSub": "~24h reply time",
+    "photoAlt": "Photo of Lucas Santiago"
   },
-  "mission": {
-    "text": "My mission is to assist startups and enterprises in creating an emotional bond between their products and satisfied, engaged customers."
+  "stats": [
+    { "big": "Since 2023", "label": "building systems" },
+    { "big": "Figma → Prod", "label": "full cycle, solo" },
+    { "big": "Angular · React", "label": "core stack" }
+  ],
+  "stack": {
+    "label": "Tech stack"
   },
   "services": {
-    "title": "How Can I Assist You?",
+    "title": "How I can help you",
+    "subtitle": "Click a service to see the detail. From idea to delivery — no middlemen.",
     "items": [
       {
-        "title": "UI Design",
-        "description": "We create intuitive, visually appealing interfaces that enhance user experience and navigation, ensuring your app is both beautiful and functional across all devices.",
-        "number": "01"
+        "num": "01",
+        "title": "Systems from scratch",
+        "detail": "I design and build complete corporate systems — from architecture to deploy. You don't need to hire a designer, a dev and an integrator separately: I handle the whole cycle.",
+        "deliver": "Delivered: a tested, documented system in production."
       },
       {
-        "title": "Development",
-        "description": "Our team builds reliable, scalable solutions, delivering clean code that powers websites and mobile apps with top-notch performance and security.",
-        "number": "02"
+        "num": "02",
+        "title": "AI automation",
+        "detail": "I integrate AI (OCR, GPT) to remove repetitive tasks — reading documents, filling data, classifying. What takes hours today starts running on its own.",
+        "deliver": "Delivered: an automated flow with measurable time saved."
       },
       {
-        "title": "Graphic Design",
-        "description": "We design responsive, user-friendly websites that blend aesthetics with functionality, providing a seamless experience across devices and reflecting your brand's identity.",
-        "number": "03"
+        "num": "03",
+        "title": "Complex interfaces",
+        "detail": "I take dense, confusing screens — including SAP integrations — and turn them into fast, clear, easy-to-operate interfaces without losing any function.",
+        "deliver": "Delivered: a refactored, faster interface."
       },
       {
-        "title": "Branding",
-        "description": "We craft memorable brand identities, from logos to complete strategies, ensuring consistency and a strong connection with your audience across all platforms.",
-        "number": "04"
+        "num": "04",
+        "title": "Scalable architecture",
+        "detail": "I write clean, tested (TDD) and documented code, built to grow with your business without turning into a snowball of rework.",
+        "deliver": "Delivered: a solid base that handles growth."
       }
     ]
   },
   "work": {
     "title": "Selected work",
-    "seeAll": "See All",
+    "cta": "View all projects",
     "projects": [
       {
-        "title": "DIGITAL AGENCY",
-        "year": "2021",
-        "tags": ["UI DESIGN", "MOBILE DEV"],
-        "image": "/images/projects/digital-agency.jpg",
-        "featured": true
+        "shot": "project image",
+        "year": "2024",
+        "name": "Operations Management System",
+        "desc": "Automated a fully manual flow, cutting the operational cycle and freeing the team for what matters.",
+        "tags": ["Angular", "AI Automation"]
       },
       {
-        "title": "ZENPOINT",
+        "shot": "project image",
         "year": "2024",
-        "tags": ["UI DESIGN", "WEB DEV"],
-        "image": "/images/projects/zenpoint.jpg",
-        "featured": false
+        "name": "Corporate Portal",
+        "desc": "A unified interface for data scattered across spreadsheets, focused on performance and clarity.",
+        "tags": ["React", "TypeScript"]
       },
       {
-        "title": "PAYU",
-        "year": "2024",
-        "tags": ["UI DESIGN", "WEB DEV"],
-        "image": "/images/projects/payu.jpg",
-        "featured": false
+        "shot": "project image",
+        "year": "2023",
+        "name": "SAP Flow Refactor",
+        "desc": "Redesigned a critical SAP screen into a modern experience that's much faster to operate.",
+        "tags": ["Angular", "UX"]
       }
     ]
   },
-  "experience": {
-    "title": "Wanna see my experience?",
-    "cta": "Book a call",
-    "items": [
+  "process": {
+    "title": "How I work",
+    "steps": [
       {
-        "company": "Google",
-        "role": "Full-time UI designer at Google",
-        "period": "2016-2019"
+        "num": "01",
+        "title": "Discovery",
+        "desc": "I understand the real problem and its business impact before writing any code."
       },
       {
-        "company": "grammarly",
-        "role": "Part-time Developer designer at Grammarly",
-        "period": "2016-2019"
+        "num": "02",
+        "title": "Prototype",
+        "desc": "I validate the solution in Figma to align expectations early and avoid rework."
       },
       {
-        "company": "airbnb",
-        "role": "Full-time UI designer at airbnb",
-        "period": "2016-2019"
+        "num": "03",
+        "title": "Development",
+        "desc": "Clean, tested, performant code — Angular or React + TypeScript."
+      },
+      {
+        "num": "04",
+        "title": "Integration & Deploy",
+        "desc": "I integrate external services, deploy, and keep an eye on the solution in production."
       }
     ]
   },
-  "connect": {
-    "title": "Let's connect and chat",
-    "email": "HELLO@COZY.COM",
-    "followMe": "FOLLOW ME!",
-    "socials": ["INSTAGRAM", "DRIBBBLE", "BEHANCE", "LINKEDIN"]
+  "about": {
+    "label": "About me",
+    "title": "Turning complex problems into systems that work and scale.",
+    "body": "Since 2023 I've built corporate systems that shorten operational cycles and make people's work easier. When I take on a request, I don't just ship code — I ship the complete solution. Degree in Systems Analysis and Development.",
+    "diffs": [
+      { "n": "1", "t": "I design and build systems from scratch, from design to implementation." },
+      { "n": "2", "t": "Real experience with AI automation (Azure OCR, GPT via Groq LPU)." },
+      { "n": "3", "t": "Product mindset: I think about user flow, performance and maintainability." }
+    ]
   },
   "contact": {
-    "title": "Contact with me to sizzle your project",
-    "subtitle": "Feel free to contact me if having any questions. I'm available for new projects or just for chatting.",
-    "name": "Name",
-    "email": "Email",
-    "message": "Work Description...",
-    "submit": "Submit"
+    "title": "Let's bring your project to life.",
+    "subtitle": "Got an idea or a process that needs fixing? Send me a message — I reply fast and to the point.",
+    "cta": "Send a message",
+    "email": "you@email.com"
   },
   "footer": {
-    "brand": "COZYDIADORA",
-    "copyright": "©2024",
-    "cta": "Book a call"
+    "role": "Front-End Developer"
   }
 }
