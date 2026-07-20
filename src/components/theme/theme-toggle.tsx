@@ -1,23 +1,19 @@
 "use client";
 
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "./theme-provider";
 
 export function ThemeToggle() {
-  const { toggle } = useTheme();
+  const { theme, toggle } = useTheme();
 
   return (
     <button
       onClick={toggle}
       title="Tema"
       aria-label="Toggle theme"
-      className="flex h-[38px] w-[38px] cursor-pointer items-center justify-center rounded-[10px] border border-line bg-surface"
+      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-accent hover:text-accent-ink"
     >
-      <span
-        className="h-[17px] w-[17px] rounded-full border-[1.5px] border-ink"
-        style={{
-          background: "linear-gradient(90deg, var(--ink) 50%, transparent 50%)",
-        }}
-      />
+      {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
     </button>
   );
 }

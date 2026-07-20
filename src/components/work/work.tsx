@@ -41,12 +41,11 @@ export function Work({ dictionary }: WorkProps) {
             className="flex"
             style={{
               transition: "transform .55s cubic-bezier(.4,0,.2,1)",
-              transform: `translateX(-${index * (100 / count)}%)`,
-              width: `${count * 100}%`,
+              transform: `translateX(-${index * 100}%)`,
             }}
           >
             {projects.map((p) => (
-              <div key={p.name} className="shrink-0 basis-full p-0.5">
+              <div key={p.name} className="w-full shrink-0 p-0.5">
                 <a
                   href="#contact"
                   className="grid overflow-hidden rounded-[18px] border border-line bg-surface text-inherit shadow-soft transition-all duration-300 ease-out hover:border-accent hover:shadow-hover md:grid-cols-[1.05fr_1fr]"
@@ -58,12 +57,12 @@ export function Work({ dictionary }: WorkProps) {
                         "repeating-linear-gradient(135deg,var(--chip) 0 15px,var(--line) 15px 30px)",
                     }}
                   >
-                    <span className="rounded-md bg-page px-2.5 py-[5px] font-mono text-[11.5px] text-faint">
+                    <span className="rounded-md bg-page px-2.5 py-[5px] text-[11.5px] text-faint">
                       {p.shot}
                     </span>
                   </div>
                   <div className="flex flex-col justify-center px-[34px] py-9">
-                    <div className="mb-3 font-mono text-[12px] text-faint">
+                    <div className="mb-3 text-[12px] text-faint">
                       {p.year}
                     </div>
                     <h3 className="mb-[11px] text-2xl font-extrabold tracking-[-0.02em]">
@@ -76,7 +75,7 @@ export function Work({ dictionary }: WorkProps) {
                       {p.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-[7px] bg-chip px-3 py-1.5 font-mono text-[11.5px] text-muted"
+                          className="rounded-[7px] bg-chip px-3 py-1.5 text-[11.5px] text-muted"
                         >
                           {tag}
                         </span>

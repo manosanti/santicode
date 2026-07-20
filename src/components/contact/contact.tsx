@@ -10,10 +10,16 @@ export function Contact({ dictionary }: ContactProps) {
 
   return (
     <section id="contact" className="scroll-mt-[88px] pt-[70px] pb-[30px]">
-      <div className="relative overflow-hidden rounded-[26px] bg-accent p-[clamp(38px,6vw,74px)] text-white">
+      <div
+        className="relative overflow-hidden rounded-[26px] p-[clamp(38px,6vw,74px)] text-white"
+        style={{
+          background:
+            "linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #7c3aed)",
+        }}
+      >
         <div className="pointer-events-none absolute -bottom-20 -right-10 h-80 w-80 rounded-full bg-white/10" />
         <div className="relative">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/[0.16] px-[13px] py-1.5 font-mono text-[12px] text-white">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/[0.16] px-[13px] py-1.5 text-[12px] font-semibold text-white">
             <span className="h-[7px] w-[7px] rounded-full bg-[#c9f5d5]" />
             {hero.available}
           </div>
@@ -32,7 +38,7 @@ export function Contact({ dictionary }: ContactProps) {
             </a>
             <a
               href={mailto}
-              className="font-mono text-[14.5px] text-white hover:opacity-90"
+              className="text-[14.5px] text-white hover:opacity-90"
             >
               {contact.email}
             </a>

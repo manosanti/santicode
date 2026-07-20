@@ -18,7 +18,7 @@ export function Process({ dictionary }: ProcessProps) {
             key={st.num}
             className="rounded-2xl border border-line bg-surface px-[22px] py-[26px] shadow-soft transition-all duration-300 ease-out hover:-translate-y-1 hover:border-accent hover:shadow-hover"
           >
-            <div className="mb-4 font-mono text-[13px] font-medium text-accent">
+            <div className="mb-4 text-[13px] font-medium text-accent">
               {st.num}
             </div>
             <h3 className="mb-2 text-[17px] font-bold">{st.title}</h3>

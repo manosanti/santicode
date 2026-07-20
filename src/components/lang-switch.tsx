@@ -27,7 +27,7 @@ export function LangSwitch({ locale }: LangSwitchProps) {
   };
 
   return (
-    <div className="flex items-center gap-0.5 rounded-[9px] bg-chip p-[3px]">
+    <div className="flex h-9 items-center gap-0.5 rounded-full border border-line bg-chip p-1">
       {options.map(({ code, label }) => {
         const active = code === locale;
         return (
@@ -35,8 +35,10 @@ export function LangSwitch({ locale }: LangSwitchProps) {
             key={code}
             onClick={() => select(code)}
             disabled={isPending}
-            className={`cursor-pointer rounded-[7px] px-[11px] py-1.5 font-mono text-[12.5px] font-bold transition-colors ${
-              active ? "bg-ink text-page" : "bg-transparent text-faint"
+            className={`cursor-pointer rounded-full px-3 py-1 text-[12.5px] font-bold transition-all duration-200 ${
+              active
+                ? "bg-surface text-ink shadow-soft"
+                : "text-muted hover:text-ink"
             }`}
           >
             {label}
