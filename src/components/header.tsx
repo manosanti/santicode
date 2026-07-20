@@ -11,10 +11,7 @@ export function Header({ dictionary, locale }: HeaderProps) {
   const { brand, nav } = dictionary;
 
   return (
-    <header
-      className="sticky top-0 z-50 flex items-center justify-between border-b border-line py-[22px] backdrop-blur-[12px]"
-      style={{ background: "color-mix(in srgb, var(--bg) 82%, transparent)" }}
-    >
+    <header className="liquid-glass fixed left-1/2 top-4 z-50 flex w-[min(94vw,1140px)] -translate-x-1/2 items-center justify-between rounded-full py-2.5 pl-5 pr-3">
       <div className="flex items-center gap-[11px]">
         <div className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-accent text-[15px] font-extrabold text-white">
           {brand.initials}
@@ -49,7 +46,7 @@ export function Header({ dictionary, locale }: HeaderProps) {
 
         <a
           href="#contact"
-          className="rounded-[10px] bg-ink px-[17px] py-2.5 text-[14px] font-bold text-page hover:opacity-90"
+          className="rounded-full bg-accent px-[18px] py-2.5 text-[14px] font-bold text-white shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-hover"
         >
           {nav.cta}
         </a>

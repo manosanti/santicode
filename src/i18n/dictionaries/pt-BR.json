@@ -21,7 +21,7 @@
   },
   "stats": [
     { "big": "Desde 2023", "label": "construindo sistemas" },
-    { "big": "Figma → Produção", "label": "ciclo completo, sozinho" },
+    { "big": "Ideia → Produção", "label": "ciclo completo, sozinho" },
     { "big": "Angular · React", "label": "stack principal" }
   ],
   "stack": {
@@ -123,7 +123,7 @@
     "title": "Vamos tirar seu projeto do papel.",
     "subtitle": "Tem uma ideia ou um processo que precisa melhorar? Me manda uma mensagem — respondo rápido e sem enrolação.",
     "cta": "Enviar mensagem",
-    "email": "seu@email.com"
+    "email": "contato@santicode.com.br"
   },
   "footer": {
     "role": "Desenvolvedor Front-End"

@@ -1,14 +1,15 @@
 import type { Dictionary } from "@/i18n";
+import { SOCIALS } from "@/lib/site";
 
 interface FooterProps {
   dictionary: Dictionary;
 }
 
-const SOCIALS = [
-  { label: "LinkedIn", href: "#" },
-  { label: "GitHub", href: "#" },
-  { label: "Behance", href: "#" },
-];
+const LINKS = [
+  { label: "LinkedIn", href: SOCIALS.linkedin },
+  { label: "GitHub", href: SOCIALS.github },
+  { label: "Email", href: `mailto:${SOCIALS.email}` },
+].filter((l) => l.href && l.href !== "mailto:");
 
 export function Footer({ dictionary }: FooterProps) {
   const { brand, footer } = dictionary;
@@ -19,11 +20,13 @@ export function Footer({ dictionary }: FooterProps) {
         © 2026 {brand.name} — {footer.role}
       </span>
       <div className="flex gap-5">
-        {SOCIALS.map((s) => (
+        {LINKS.map((s) => (
           <a
             key={s.label}
             href={s.href}
-            className="font-mono text-[13px] text-muted hover:text-accent-ink"
+            target={s.href.startsWith("http") ? "_blank" : undefined}
+            rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
+            className="text-[13px] text-muted hover:text-accent-ink"
           >
             {s.label}
           </a>

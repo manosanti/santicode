@@ -6,8 +6,8 @@ interface StackProps {
 }
 
 const TECHS: Tech[] = [
-  { name: "Angular 18", slug: "angular", color: "#DD0031" },
-  { name: "React 18", slug: "react", color: "#149ECA" },
+  { name: "Angular", slug: "angular", color: "#DD0031" },
+  { name: "React", slug: "react", color: "#149ECA" },
   { name: "TypeScript", slug: "typescript", color: "#3178C6" },
   { name: "Docker", slug: "docker", color: "#2496ED" },
   { name: "PostgreSQL", slug: "postgresql", color: "#4169E1" },
@@ -19,13 +19,15 @@ const TECHS: Tech[] = [
 export function Stack({ dictionary }: StackProps) {
   return (
     <section className="pt-[18px] pb-[62px]">
-      <p className="mb-4 font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-accent-ink">
-        {dictionary.stack.label}
-      </p>
-      <div className="flex flex-wrap gap-3">
-        {TECHS.map((tech) => (
-          <TechBadge key={tech.name} {...tech} />
-        ))}
+      <div className="rounded-[20px] border border-line bg-surface px-9 py-8 shadow-soft">
+        <p className="mb-5 text-[12px] font-medium uppercase tracking-[0.08em] text-accent-ink">
+          {dictionary.stack.label}
+        </p>
+        <div className="flex flex-wrap gap-3">
+          {TECHS.map((tech) => (
+            <TechBadge key={tech.name} {...tech} />
+          ))}
+        </div>
       </div>
     </section>
   );

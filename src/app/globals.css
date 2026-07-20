@@ -11,6 +11,7 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-2: var(--accent-2);
   --color-ok: var(--ok);
   --color-ok-ink: var(--ok-ink);
   --color-ok-soft: var(--ok-soft);
@@ -20,7 +21,6 @@
   --shadow-hover: var(--shadow-lg);
 
   --font-sans: var(--font-jakarta);
-  --font-mono: var(--font-mono);
 
   --animate-fade-up: fadeUp 0.6s ease both;
   --animate-pulse-ring: pulse 2.2s infinite;
@@ -28,41 +28,43 @@
 }
 
 :root {
-  --bg: #f7f5f2;
+  --bg: #f5f6fb;
   --surface: #ffffff;
-  --ink: #211f1c;
-  --muted: #6d6a63;
-  --faint: #9a958c;
-  --line: #ece7df;
-  --chip: #f1ede6;
-  --accent: #e8543a;
-  --accent-ink: #c0402a;
-  --accent-soft: #fbe7e1;
+  --ink: #1b1d2e;
+  --muted: #5e6178;
+  --faint: #9599b0;
+  --line: #e7e9f3;
+  --chip: #eef0f9;
+  --accent: #5b4ff0;
+  --accent-ink: #4a3fc4;
+  --accent-soft: #eae7fd;
+  --accent-2: #22b6f0;
   --ok: #2f8f52;
   --ok-ink: #2f8f52;
   --ok-soft: rgba(47, 143, 82, 0.1);
   --ok-line: rgba(47, 143, 82, 0.35);
-  --shadow: 0 4px 20px rgba(40, 30, 20, 0.06);
-  --shadow-lg: 0 16px 44px rgba(40, 30, 20, 0.12);
+  --shadow: 0 4px 20px rgba(30, 32, 64, 0.07);
+  --shadow-lg: 0 16px 44px rgba(30, 32, 64, 0.14);
 }
 
 [data-theme="dark"] {
-  --bg: #161310;
-  --surface: #211d18;
-  --ink: #f3efe8;
-  --muted: #a49f96;
-  --faint: #726d64;
-  --line: #2f2a22;
-  --chip: #262019;
-  --accent: #f2694f;
-  --accent-ink: #f7a78d;
-  --accent-soft: #31201a;
+  --bg: #0e0f1b;
+  --surface: #181a2c;
+  --ink: #edeef8;
+  --muted: #9ea1c2;
+  --faint: #686b8a;
+  --line: #262a45;
+  --chip: #1e2138;
+  --accent: #8b7bff;
+  --accent-ink: #b3a7ff;
+  --accent-soft: #221d3d;
+  --accent-2: #38bdf8;
   --ok: #5cc47e;
   --ok-ink: #7ad196;
   --ok-soft: rgba(47, 143, 82, 0.16);
   --ok-line: rgba(92, 196, 126, 0.4);
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 16px 44px rgba(0, 0, 0, 0.5);
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 44px rgba(0, 0, 0, 0.55);
 }
 
 /* Kept in @layer base so Tailwind's transition-* utilities (in the utilities
@@ -132,6 +134,25 @@
   }
 }
 
+/* Liquid glass: translucent, blurred + saturated, with a bright inner top edge
+   and a soft outer shadow. Used for the floating top bar. */
+.liquid-glass {
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  backdrop-filter: blur(16px) saturate(165%);
+  border: 1px solid color-mix(in srgb, #fff 22%, transparent);
+  box-shadow:
+    0 8px 32px rgba(30, 32, 64, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .liquid-glass {
+  border-color: color-mix(in srgb, #fff 10%, transparent);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
 /* Subtle warm ambient wash so the flat background isn't "pure" — a few very
    low-opacity radial gradients in the theme accent/amber. Recolors per theme. */
 .page-glow {
@@ -143,7 +164,7 @@
     ),
     radial-gradient(
       42% 34% at 88% 20%,
-      color-mix(in srgb, #f0a24a 8%, transparent),
+      color-mix(in srgb, var(--accent-2) 12%, transparent),
       transparent 72%
     ),
     radial-gradient(

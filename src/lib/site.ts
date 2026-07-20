@@ -19,9 +19,9 @@ export const AUTHOR_NAME = "Lucas Santiago";
  * so a broken/placeholder link is never emitted.
  */
 export const SOCIALS = {
-  email: "lucas.santiago@g2tecnologia.com.br",
-  github: "", // TODO: e.g. "https://github.com/seu-usuario"
-  linkedin: "", // TODO: e.g. "https://www.linkedin.com/in/seu-perfil"
+  email: "contato@santicode.com.br",
+  github: "https://github.com/manosanti",
+  linkedin: "https://www.linkedin.com/in/santiagolucas1/",
 } as const;
 
 const SEO: Record<Locale, { title: string; description: string; keywords: string[] }> = {

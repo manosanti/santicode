@@ -13,7 +13,7 @@ export function About({ dictionary }: AboutProps) {
       className="grid scroll-mt-[88px] items-start gap-14 pt-9 pb-[62px] md:grid-cols-2"
     >
       <div>
-        <p className="mb-[18px] font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-accent-ink">
+        <p className="mb-[18px] text-[12px] font-medium uppercase tracking-[0.08em] text-accent-ink">
           {about.label}
         </p>
         <h2 className="text-[clamp(26px,3vw,38px)] font-extrabold leading-[1.15] tracking-[-0.025em]">

@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Desenvolvedor front-end (Angular e React + TypeScript) com visão de produto.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f7f5f2",
-    theme_color: "#e8543a",
+    background_color: "#f5f6fb",
+    theme_color: "#5b4ff0",
     icons: [
       {
         src: "/favicon.ico",

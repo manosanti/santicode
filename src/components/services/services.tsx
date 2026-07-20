@@ -37,7 +37,7 @@ export function Services({ dictionary }: ServicesProps) {
                 }`}
               >
                 <span
-                  className={`font-mono text-[13px] ${
+                  className={`text-[13px] ${
                     isActive ? "text-accent" : "text-faint"
                   }`}
                 >
@@ -58,7 +58,7 @@ export function Services({ dictionary }: ServicesProps) {
         {/* Detail panel — keyed by active so it re-runs the blur-in on switch */}
         <div className="min-h-[280px] rounded-[20px] border border-line bg-surface px-9 py-[38px] shadow-soft">
           <div key={active} style={{ animation: "var(--animate-blur-in)" }}>
-            <div className="mb-[22px] inline-flex h-[52px] w-[52px] items-center justify-center rounded-[14px] bg-accent-soft font-mono text-[17px] font-medium text-accent">
+            <div className="mb-[22px] inline-flex h-[52px] w-[52px] items-center justify-center rounded-[14px] bg-accent-soft text-[17px] font-medium text-accent">
               {current.num}
             </div>
             <h3 className="mb-3.5 text-[26px] font-extrabold tracking-[-0.02em]">

@@ -6,10 +6,10 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // Brand palette (see src/app/globals.css).
-const BG = "#f7f5f2";
-const INK = "#211f1c";
-const ACCENT = "#e8543a";
-const MUTED = "#6b655d";
+const BG = "#f5f6fb";
+const INK = "#1b1d2e";
+const ACCENT = "#5b4ff0";
+const MUTED = "#5e6178";
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -35,8 +35,8 @@ export default function OpengraphImage() {
             width: 520,
             height: 520,
             borderRadius: "42% 58% 63% 37% / 45% 42% 58% 55%",
-            background: ACCENT,
-            opacity: 0.9,
+            background: "linear-gradient(135deg, #22b6f0, #5b4ff0 55%, #7c3aed)",
+            opacity: 0.95,
           }}
         />
 
