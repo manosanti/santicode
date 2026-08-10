@@ -25,7 +25,13 @@
     { "big": "Angular · React", "label": "core stack" }
   ],
   "stack": {
-    "label": "Tech stack"
+    "label": "Technologies I master",
+    "groups": {
+      "frontend": "Front-end",
+      "backend": "Back-end & Data",
+      "infra": "Infra & DevOps",
+      "design": "Design"
+    }
   },
   "services": {
     "title": "How I can help you",
