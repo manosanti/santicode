@@ -25,7 +25,13 @@
     { "big": "Angular · React", "label": "stack principal" }
   ],
   "stack": {
-    "label": "Stack técnica"
+    "label": "Tecnologias que domino",
+    "groups": {
+      "frontend": "Front-end",
+      "backend": "Back-end & Dados",
+      "infra": "Infra & DevOps",
+      "design": "Design"
+    }
   },
   "services": {
     "title": "Como eu posso te ajudar",
