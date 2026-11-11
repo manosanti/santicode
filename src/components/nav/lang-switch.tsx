@@ -5,16 +5,12 @@ import { useRouter } from "next/navigation";
 import { setLocale } from "@/i18n/actions";
 import type { Locale } from "@/i18n";
 
-interface LangSwitchProps {
-  locale: Locale;
-}
-
-const options: { code: Locale; label: string }[] = [
+const OPTIONS: { code: Locale; label: string }[] = [
   { code: "pt-BR", label: "PT" },
   { code: "en", label: "EN" },
 ];
 
-export function LangSwitch({ locale }: LangSwitchProps) {
+export function LangSwitch({ locale, label }: { locale: Locale; label: string }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
@@ -27,21 +23,22 @@ export function LangSwitch({ locale }: LangSwitchProps) {
   };
 
   return (
-    <div className="flex h-9 items-center gap-0.5 rounded-full border border-line bg-chip p-1">
-      {options.map(({ code, label }) => {
+    <div role="group" aria-label={label} className="flex gap-0.5 rounded-full bg-track p-[3px] text-[13px] font-medium">
+      {OPTIONS.map(({ code, label: short }) => {
         const active = code === locale;
         return (
           <button
             key={code}
-            onClick={() => select(code)}
+            type="button"
+            lang={code}
+            aria-pressed={active}
             disabled={isPending}
-            className={`cursor-pointer rounded-full px-3 py-1 text-[12.5px] font-bold transition-all duration-200 ${
-              active
-                ? "bg-surface text-ink shadow-soft"
-                : "text-muted hover:text-ink"
+            onClick={() => select(code)}
+            className={`cursor-pointer rounded-full px-2.5 py-1 transition-colors ${
+              active ? "bg-surface text-ink" : "text-faint hover:text-ink"
             }`}
           >
-            {label}
+            {short}
           </button>
         );
       })}

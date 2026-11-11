@@ -1,34 +1,33 @@
 import { getLocale, getDictionary } from "@/i18n";
-import { Header } from "@/components/header";
+import { Nav } from "@/components/nav/nav";
 import { Hero } from "@/components/hero/hero";
-import { Stack } from "@/components/stack/stack";
+import { Turns } from "@/components/turns/turns";
+import { Work } from "@/components/cases-carousel/work";
 import { Services } from "@/components/services/services";
-import { Work } from "@/components/work/work";
 import { Process } from "@/components/process/process";
-import { About } from "@/components/about/about";
-import { Contact } from "@/components/contact/contact";
+import { Experience } from "@/components/timeline/experience";
+import { ContactCta } from "@/components/contact-cta/contact-cta";
 import { Footer } from "@/components/footer/footer";
 
+/** Home (Portfolio v3, Bento hero). */
 export default async function Home() {
   const locale = await getLocale();
   const dictionary = await getDictionary(locale);
 
   return (
-    <div className="relative min-h-screen text-ink">
-      {/* Subtle warm ambient wash so the background isn't flat. */}
-      <div aria-hidden="true" className="page-glow pointer-events-none fixed inset-0 -z-10" />
-      <div className="relative z-[1] mx-auto max-w-[1180px] px-7">
-        <Header dictionary={dictionary} locale={locale} />
-        <main>
+    <div className="relative isolate min-h-screen overflow-x-clip">
+      <Nav dictionary={dictionary} locale={locale} />
+      <div className="mx-auto max-w-[1200px] px-[clamp(20px,4.5vw,56px)]">
+        <main id="topo">
           <Hero dictionary={dictionary} />
-          <Stack dictionary={dictionary} />
-          <Services dictionary={dictionary} />
+          <Turns dictionary={dictionary} />
           <Work dictionary={dictionary} />
+          <Services dictionary={dictionary} />
           <Process dictionary={dictionary} />
-          <About dictionary={dictionary} />
-          <Contact dictionary={dictionary} />
-          <Footer dictionary={dictionary} />
+          <Experience dictionary={dictionary} locale={locale} />
+          <ContactCta dictionary={dictionary} />
         </main>
+        <Footer dictionary={dictionary} />
       </div>
     </div>
   );

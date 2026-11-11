@@ -12,5 +12,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    {
+      url: `${SITE_URL}/curriculo`,
+      lastModified: "2026-11-10",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
   ];
 }

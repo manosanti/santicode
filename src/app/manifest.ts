@@ -6,11 +6,11 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${AUTHOR_NAME} — Portfolio`,
     short_name: AUTHOR_NAME,
     description:
-      "Desenvolvedor front-end (Angular e React + TypeScript) com visão de produto.",
+      "Desenvolvedor front-end e Tech Lead em São Paulo. Sistemas web, automações com IA e interfaces em React, Next.js e Angular.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f5f6fb",
-    theme_color: "#5b4ff0",
+    background_color: "#f5f3ee",
+    theme_color: "#17181a",
     icons: [
       {
         src: "/favicon.ico",

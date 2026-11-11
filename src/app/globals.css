@@ -1,75 +1,78 @@
 @import "tailwindcss";
 
+/* Portfolio v3 palette (Claude Design: Portfolio v3 + Curriculo). Light only. */
 @theme inline {
   --color-page: var(--bg);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
   --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
   --color-chip: var(--chip);
+  --color-track: var(--track);
+
+  /* Lime: highlights, hover and selection. */
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
-  --color-accent-2: var(--accent-2);
-  --color-ok: var(--ok);
-  --color-ok-ink: var(--ok-ink);
-  --color-ok-soft: var(--ok-soft);
-  --color-ok-line: var(--ok-line);
+  --color-accent-wash: var(--accent-wash);
+  --color-accent-wash-strong: var(--accent-wash-strong);
+  --color-accent-deep: var(--accent-deep);
 
-  --shadow-soft: var(--shadow);
-  --shadow-hover: var(--shadow-lg);
+  /* Case and tile backgrounds. */
+  --color-tint-blue: #dfeafb;
+  --color-tint-peach: #fde6d6;
+  --color-tint-lilac: #ebe3fa;
+  --color-tint-mint: #dff2e2;
 
-  --font-sans: var(--font-jakarta);
+  --shadow-lift: 0 14px 32px -14px rgba(23, 24, 26, 0.22);
 
-  --animate-fade-up: fadeUp 0.6s ease both;
-  --animate-pulse-ring: pulse 2.2s infinite;
-  --animate-blur-in: blurIn 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
-  --bg: #f5f6fb;
+  color-scheme: light;
+  --bg: #f5f3ee;
   --surface: #ffffff;
-  --ink: #1b1d2e;
-  --muted: #5e6178;
-  --faint: #9599b0;
-  --line: #e7e9f3;
-  --chip: #eef0f9;
-  --accent: #5b4ff0;
-  --accent-ink: #4a3fc4;
-  --accent-soft: #eae7fd;
-  --accent-2: #22b6f0;
-  --ok: #2f8f52;
-  --ok-ink: #2f8f52;
-  --ok-soft: rgba(47, 143, 82, 0.1);
-  --ok-line: rgba(47, 143, 82, 0.35);
-  --shadow: 0 4px 20px rgba(30, 32, 64, 0.07);
-  --shadow-lg: 0 16px 44px rgba(30, 32, 64, 0.14);
+  --ink: #17181a;
+  --ink-soft: #3f413a;
+  --muted: #55574f;
+  --faint: #6b6d64;
+  --line: #dcd8cc;
+  --line-soft: #ece9e1;
+  --chip: #f1efe8;
+  --track: #e8e5dc;
+  --accent: #c8f53a;
+  --accent-strong: #b8e82a;
+  --accent-ink: #3d6b00;
+  --accent-soft: #e6f6b4;
+  --accent-wash: #eef9c8;
+  --accent-wash-strong: #e1f4a0;
+  --accent-deep: #2c3708;
 }
 
-[data-theme="dark"] {
-  --bg: #0e0f1b;
-  --surface: #181a2c;
-  --ink: #edeef8;
-  --muted: #9ea1c2;
-  --faint: #686b8a;
-  --line: #262a45;
-  --chip: #1e2138;
-  --accent: #8b7bff;
-  --accent-ink: #b3a7ff;
-  --accent-soft: #221d3d;
-  --accent-2: #38bdf8;
-  --ok: #5cc47e;
-  --ok-ink: #7ad196;
-  --ok-soft: rgba(47, 143, 82, 0.16);
-  --ok-line: rgba(92, 196, 126, 0.4);
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 16px 44px rgba(0, 0, 0, 0.55);
+/* Card hover from the design: lift 2px and a soft shadow. */
+@utility lift {
+  transition:
+    transform 0.5s var(--ease-out-soft),
+    box-shadow 0.5s var(--ease-out-soft);
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
 }
 
-/* Kept in @layer base so Tailwind's transition-* utilities (in the utilities
-   layer) win — otherwise this catch-all would strip transform/shadow from every
-   hover, since unlayered rules override layered ones. */
+/* A4 sheet for "Baixar PDF" on /curriculo (window.print()). */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -78,98 +81,194 @@
   body {
     background: var(--bg);
     color: var(--ink);
-    font-family: var(--font-jakarta), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
-    line-height: 1.5;
+    text-wrap: pretty;
   }
 
-  [data-theme] * {
-    transition:
-      background-color 0.35s ease,
-      border-color 0.35s ease,
-      color 0.35s ease;
-  }
-
-  a:hover {
-    opacity: 0.85;
+  @media print {
+    html,
+    body {
+      background: #fff;
+    }
   }
 
   ::selection {
     background: var(--accent);
-    color: #fff;
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-@keyframes fadeUp {
+/* ---------------------------------------------------------------------------
+   Home motion (Portfolio v3). Hover-only, keyed by data attributes:
+   [data-turn] sun/moon cards · [data-tile] hero tiles · [data-ping] status dot.
+   All of it is off under prefers-reduced-motion.
+   ------------------------------------------------------------------------ */
+@keyframes sunSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ghostSpin {
   from {
-    opacity: 0;
-    transform: translateY(16px);
+    transform: rotate(-14deg);
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: rotate(346deg);
   }
 }
-
-@keyframes pulse {
+@keyframes moonFloat {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(47, 143, 82, 0.35);
+    transform: translateY(0) rotate(0deg);
   }
   50% {
-    box-shadow: 0 0 0 5px rgba(47, 143, 82, 0);
+    transform: translateY(-8px) rotate(-6deg);
   }
 }
-
-@keyframes blurIn {
-  from {
+@keyframes ghostFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(12deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(6deg);
+  }
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-9deg);
+  }
+  60% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  80%,
+  100% {
+    transform: scale(2.8);
     opacity: 0;
-    filter: blur(9px);
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
   }
 }
-
-/* Liquid glass: translucent, blurred + saturated, with a bright inner top edge
-   and a soft outer shadow. Used for the floating top bar. */
-.liquid-glass {
-  background: color-mix(in srgb, var(--surface) 60%, transparent);
-  backdrop-filter: blur(16px) saturate(165%);
-  border: 1px solid color-mix(in srgb, #fff 22%, transparent);
-  box-shadow:
-    0 8px 32px rgba(30, 32, 64, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    inset 0 -1px 2px rgba(255, 255, 255, 0.06);
+/* Loop-the-loop across the "Aceitando projetos" tile; 50cqw = half the tile. */
+@keyframes rocketLoop {
+  0.00% { transform: translate(0, 0) rotate(0deg); }
+  2.18% { transform: translate(calc((50cqw - 52px) * -0.0000), 0.0px) rotate(22.4deg); }
+  4.27% { transform: translate(calc((50cqw - 52px) * 0.2929), -8.6px) rotate(31.5deg); }
+  6.37% { transform: translate(calc((50cqw - 52px) * 0.6340), -14.0px) rotate(38.6deg); }
+  8.45% { transform: translate(calc((50cqw - 52px) * 1.0000), -15.8px) rotate(45.0deg); }
+  10.54% { transform: translate(calc((50cqw - 52px) * 1.3660), -14.0px) rotate(51.4deg); }
+  12.64% { transform: translate(calc((50cqw - 52px) * 1.7071), -8.6px) rotate(58.5deg); }
+  14.73% { transform: translate(calc((50cqw - 52px) * 2.0000), -0.0px) rotate(67.6deg); }
+  16.82% { transform: translate(calc((50cqw - 52px) * 2.2247), 11.2px) rotate(80.7deg); }
+  18.91% { transform: translate(calc((50cqw - 52px) * 2.3660), 24.2px) rotate(102.2deg); }
+  21.00% { transform: translate(calc((50cqw - 52px) * 2.4142), 38.2px) rotate(135.0deg); }
+  23.09% { transform: translate(calc((50cqw - 52px) * 2.3660), 52.2px) rotate(167.8deg); }
+  25.18% { transform: translate(calc((50cqw - 52px) * 2.2247), 65.2px) rotate(189.3deg); }
+  27.27% { transform: translate(calc((50cqw - 52px) * 2.0000), 76.4px) rotate(202.4deg); }
+  29.36% { transform: translate(calc((50cqw - 52px) * 1.7071), 84.9px) rotate(211.5deg); }
+  31.46% { transform: translate(calc((50cqw - 52px) * 1.3660), 90.3px) rotate(218.6deg); }
+  33.55% { transform: translate(calc((50cqw - 52px) * 1.0000), 92.2px) rotate(225.0deg); }
+  35.63% { transform: translate(calc((50cqw - 52px) * 0.6340), 90.3px) rotate(231.4deg); }
+  37.73% { transform: translate(calc((50cqw - 52px) * 0.2929), 84.9px) rotate(238.5deg); }
+  39.82% { transform: translate(calc((50cqw - 52px) * -0.0000), 76.4px) rotate(247.6deg); }
+  41.91% { transform: translate(calc((50cqw - 52px) * -0.2247), 65.2px) rotate(260.7deg); }
+  44.00% { transform: translate(calc((50cqw - 52px) * -0.3660), 52.2px) rotate(282.2deg); }
+  46.09% { transform: translate(calc((50cqw - 52px) * -0.4142), 38.2px) rotate(315.0deg); }
+  48.18% { transform: translate(calc((50cqw - 52px) * -0.3660), 24.2px) rotate(347.8deg); }
+  50.27% { transform: translate(calc((50cqw - 52px) * -0.2247), 11.2px) rotate(369.3deg); }
+  52.36% { transform: translate(calc((50cqw - 52px) * 0.0000), -0.0px) rotate(382.4deg); }
+  54.55% { transform: translate(0, 0) rotate(360deg); }
+  100% { transform: translate(0, 0) rotate(360deg); }
 }
 
-[data-theme="dark"] .liquid-glass {
-  border-color: color-mix(in srgb, #fff 10%, transparent);
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+[data-turn]:hover [data-sun] {
+  animation: sunSpin 6s linear infinite;
+}
+[data-turn]:hover [data-sun-ghost] {
+  animation: ghostSpin 24s linear infinite;
+}
+[data-turn]:hover [data-moon] {
+  animation: moonFloat 2.6s ease-in-out infinite;
+}
+[data-turn]:hover [data-moon-ghost] {
+  animation: ghostFloat 3.4s ease-in-out infinite;
 }
 
-/* Subtle warm ambient wash so the flat background isn't "pure" — a few very
-   low-opacity radial gradients in the theme accent/amber. Recolors per theme. */
-.page-glow {
-  background:
-    radial-gradient(
-      48% 38% at 12% 6%,
-      color-mix(in srgb, var(--accent) 9%, transparent),
-      transparent 72%
-    ),
-    radial-gradient(
-      42% 34% at 88% 20%,
-      color-mix(in srgb, var(--accent-2) 12%, transparent),
-      transparent 72%
-    ),
-    radial-gradient(
-      55% 45% at 50% 96%,
-      color-mix(in srgb, var(--accent) 7%, transparent),
-      transparent 72%
-    );
+[data-ping] {
+  animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+[data-rocket] {
+  position: relative;
+  z-index: 2;
+  transform-origin: 50% 50%;
+}
+[data-tile]:hover [data-rocket] {
+  animation: rocketLoop 6.6s linear infinite;
+}
+[data-tile]:hover [data-wiggle] {
+  animation: wiggle 0.7s ease-in-out;
+}
+[data-glow] {
+  transition:
+    filter 0.4s,
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[data-tile]:hover [data-glow] {
+  filter: drop-shadow(0 0 14px rgba(255, 190, 60, 0.9));
+  transform: scale(1.06);
+}
+[data-arrow] {
+  transition:
+    transform 0.4s var(--ease-out-soft),
+    color 0.25s;
+}
+[data-tile]:hover [data-arrow] {
+  transform: translateX(4px);
+  color: var(--accent-ink);
+}
+[data-stackico] > span {
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[data-tile]:hover [data-stackico] > span:nth-child(1) {
+  transform: translateY(-4px) rotate(-6deg);
+}
+[data-tile]:hover [data-stackico] > span:nth-child(2) {
+  transform: translateY(-4px);
+  transition-delay: 0.05s;
+}
+[data-tile]:hover [data-stackico] > span:nth-child(3) {
+  transform: translateY(-4px) rotate(6deg);
+  transition-delay: 0.1s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-turn] *,
+  [data-tile] *,
+  [data-ping] {
+    animation: none !important;
+    transition: none !important;
+  }
+  .lift {
+    transition: none;
+  }
 }

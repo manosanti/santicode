@@ -1,15 +1,16 @@
 import { ImageResponse } from "next/og";
-import { AUTHOR_NAME } from "@/lib/site";
+import { AUTHOR_NAME, OG_IMAGE } from "@/lib/site";
 
-export const alt = "Lucas Santiago — Desenvolvedor Front-End (Angular & React)";
-export const size = { width: 1200, height: 630 };
+export const alt = OG_IMAGE.alt;
+export const size = { width: OG_IMAGE.width, height: OG_IMAGE.height };
 export const contentType = "image/png";
 
-// Brand palette (see src/app/globals.css).
-const BG = "#f5f6fb";
-const INK = "#1b1d2e";
-const ACCENT = "#5b4ff0";
-const MUTED = "#5e6178";
+// Portfolio v3 palette (see src/app/globals.css).
+const BG = "#f5f3ee";
+const INK = "#17181a";
+const MUTED = "#55574f";
+const LIME = "#c8f53a";
+const LIME_SOFT = "#e6f6b4";
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -24,67 +25,60 @@ export default function OpengraphImage() {
           background: BG,
           padding: "72px 80px",
           fontFamily: "sans-serif",
+          position: "relative",
         }}
       >
-        {/* Decorative accent blob */}
+        {/* Lime glow, top right (as on the hero card). */}
         <div
           style={{
             position: "absolute",
-            top: -160,
-            right: -160,
-            width: 520,
-            height: 520,
-            borderRadius: "42% 58% 63% 37% / 45% 42% 58% 55%",
-            background: "linear-gradient(135deg, #22b6f0, #5b4ff0 55%, #7c3aed)",
-            opacity: 0.95,
+            top: -220,
+            right: -180,
+            width: 640,
+            height: 640,
+            borderRadius: 9999,
+            background: `radial-gradient(circle, ${LIME} 0%, rgba(200,245,58,0) 68%)`,
+            opacity: 0.55,
           }}
         />
 
-        {/* Top: availability chip */}
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
           <div
             style={{
-              width: 44,
-              height: 44,
-              borderRadius: 12,
-              background: ACCENT,
-              color: "#fff",
               display: "flex",
               alignItems: "center",
-              justifyContent: "center",
-              fontSize: 22,
-              fontWeight: 800,
+              gap: 10,
+              background: LIME_SOFT,
+              color: "#3a4a12",
+              padding: "10px 18px",
+              borderRadius: 999,
+              fontSize: 24,
             }}
           >
-            LS
-          </div>
-          <div style={{ fontSize: 26, fontWeight: 700, color: INK }}>
-            {AUTHOR_NAME}
+            <div style={{ width: 12, height: 12, borderRadius: 999, background: "#3d8b00" }} />
+            Aceitando projetos
           </div>
         </div>
 
-        {/* Middle: headline */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+          <div style={{ fontSize: 30, color: MUTED }}>{AUTHOR_NAME}</div>
           <div
             style={{
-              fontSize: 68,
-              fontWeight: 800,
-              lineHeight: 1.05,
-              letterSpacing: "-0.03em",
+              fontSize: 70,
+              fontWeight: 600,
+              lineHeight: 1.04,
+              letterSpacing: "-0.04em",
               color: INK,
-              maxWidth: 900,
+              maxWidth: 980,
             }}
           >
-            Sistemas que eliminam trabalho manual e geram resultado.
-          </div>
-          <div style={{ fontSize: 30, color: MUTED, maxWidth: 820 }}>
-            Desenvolvedor Front-End · Angular · React · TypeScript
+            Sistemas, landing pages e automações com IA, do Figma à produção.
           </div>
         </div>
 
-        {/* Bottom: url */}
-        <div style={{ fontSize: 26, fontWeight: 600, color: ACCENT }}>
-          santicode.com.br
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: MUTED }}>
+          <div>Tech Lead de front-end · React · Next.js · Angular</div>
+          <div style={{ color: INK, fontWeight: 600 }}>santicode.com.br</div>
         </div>
       </div>
     ),

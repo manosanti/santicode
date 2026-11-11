@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import { getLocale } from "@/i18n";
-import { ThemeProvider, themeScript } from "@/components/theme/theme-provider";
 import { buildMetadata, buildJsonLd } from "@/lib/site";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  axes: ["opsz"],
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,21 +24,14 @@ export default async function RootLayout({
   const jsonLd = buildJsonLd(locale);
 
   return (
-    <html
-      lang={locale}
-      data-theme="light"
-      className={`${jakarta.variable} h-full antialiased`}
-    >
+    <html lang={locale} className={`${bricolage.variable} h-full`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full">
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }
