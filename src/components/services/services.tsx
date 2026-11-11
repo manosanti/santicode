@@ -1,79 +1,35 @@
-"use client";
-
-import { useState } from "react";
+import Image from "next/image";
 import type { Dictionary } from "@/i18n";
+import { SERVICES } from "@/content/services";
+import { Backdrop, Decor, mask } from "@/components/ui/decor";
+import { SectionTitle } from "@/components/ui/section-title";
 
-interface ServicesProps {
-  dictionary: Dictionary;
-}
-
-export function Services({ dictionary }: ServicesProps) {
+export function Services({ dictionary }: { dictionary: Dictionary }) {
   const { services } = dictionary;
-  const [active, setActive] = useState(0);
-  const current = services.items[active];
 
   return (
-    <section id="services" className="scroll-mt-[88px] py-[62px]">
-      <h2 className="max-w-[20ch] text-[clamp(28px,3.4vw,42px)] font-extrabold tracking-[-0.025em]">
-        {services.title}
-      </h2>
-      <p className="mt-3.5 max-w-[52ch] text-[17px] text-muted">
-        {services.subtitle}
-      </p>
-
-      <div className="mt-10 grid items-start gap-[22px] lg:grid-cols-[0.85fr_1.15fr]">
-        {/* Selector list */}
-        <div className="flex flex-col gap-2.5">
-          {services.items.map((s, i) => {
-            const isActive = i === active;
-            return (
-              <button
-                key={s.num}
-                onClick={() => setActive(i)}
-                className={`flex cursor-pointer items-center gap-3.5 rounded-[14px] border px-5 py-[18px] text-left transition-all duration-300 ease-out hover:border-accent ${
-                  isActive
-                    ? "border-accent bg-accent-soft"
-                    : "border-line bg-surface"
-                }`}
-              >
-                <span
-                  className={`text-[13px] ${
-                    isActive ? "text-accent" : "text-faint"
-                  }`}
-                >
-                  {s.num}
-                </span>
-                <span
-                  className={`text-[17px] font-bold ${
-                    isActive ? "text-ink" : "text-muted"
-                  }`}
-                >
-                  {s.title}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Detail panel — keyed by active so it re-runs the blur-in on switch */}
-        <div className="min-h-[280px] rounded-[20px] border border-line bg-surface px-9 py-[38px] shadow-soft">
-          <div key={active} style={{ animation: "var(--animate-blur-in)" }}>
-            <div className="mb-[22px] inline-flex h-[52px] w-[52px] items-center justify-center rounded-[14px] bg-accent-soft text-[17px] font-medium text-accent">
-              {current.num}
-            </div>
-            <h3 className="mb-3.5 text-[26px] font-extrabold tracking-[-0.02em]">
-              {current.title}
-            </h3>
-            <p className="mb-[22px] text-[16px] leading-[1.65] text-muted">
-              {current.detail}
-            </p>
-            <div className="inline-flex items-center gap-[9px] rounded-[10px] bg-accent-soft px-[15px] py-2.5 text-[14px] font-semibold text-accent-ink">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              {current.deliver}
-            </div>
-          </div>
-        </div>
-      </div>
+    <section id="servicos" className="relative isolate scroll-mt-20 pt-[clamp(80px,10vw,128px)]">
+      <Backdrop
+        style={{
+          background:
+            "radial-gradient(min(640px,58vw) 460px at 2% 40%, rgba(200,245,58,.22), transparent 70%), repeating-linear-gradient(135deg, rgba(23,24,26,.05) 0 1px, transparent 1px 13px)",
+          ...mask("radial-gradient(ellipse 45% 60% at 12% 45%, #000 0%, transparent 75%)"),
+        }}
+      />
+      <SectionTitle className="max-w-[20ch]">{services.title}</SectionTitle>
+      <ul className="mt-9 grid grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))] gap-4">
+        {SERVICES.map(({ id, icon }) => {
+          const copy = services.items[id];
+          return (
+            <li key={id} className="lift relative isolate overflow-hidden rounded-3xl bg-surface px-[26px] py-7">
+              <Decor style={{ background: "radial-gradient(120% 70% at 100% 0%, #f3f1ea 0%, rgba(243,241,234,0) 60%)" }} />
+              <Image src={icon} alt="" width={56} height={56} />
+              <h3 className="mt-5 text-[21px] font-semibold tracking-[-0.015em]">{copy.title}</h3>
+              <p className="mt-2 text-[15.5px] leading-[1.55] text-muted">{copy.desc}</p>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

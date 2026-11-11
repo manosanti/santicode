@@ -1,137 +1,160 @@
 {
-  "brand": {
-    "initials": "LS",
-    "name": "Lucas Santiago"
-  },
   "nav": {
+    "brand": "Lucas Santiago",
+    "work": "Projects",
     "services": "Services",
-    "work": "Work",
-    "about": "About",
-    "cta": "Book a call"
+    "process": "Process",
+    "experience": "Experience",
+    "whatsapp": "WhatsApp",
+    "language": "Language"
   },
   "hero": {
-    "available": "AVAILABLE FOR PROJECTS",
-    "title": "Systems that remove manual work and deliver results.",
-    "subtitle": "I'm a front-end developer (Angular and React + TypeScript) with a product mindset. I handle the full cycle: from the Figma prototype to the solution running in production.",
-    "cta1": "Let's talk",
-    "cta2": "View work",
-    "cardTitle": "Available now",
-    "cardSub": "~24h reply time",
-    "photoAlt": "Photo of Lucas Santiago"
+    "greeting": "Hi, I'm Lucas Santiago 👋",
+    "title": "Systems, landing pages and AI automation, from Figma to production.",
+    "subtitle": "Front-end Tech Lead at G2 Tecnologia and freelancer. One person designs and builds your project, in React, Next.js and Angular.",
+    "photoAlt": "Lucas Santiago, front-end developer in São Paulo",
+    "location": "São Paulo",
+    "availability": {
+      "status": "Calendar open",
+      "title": "Taking on projects"
+    },
+    "stack": {
+      "label": "Main stack",
+      "title": "React · Next · Angular",
+      "more": "TypeScript, Go, Figma, RxJS, Storybook"
+    },
+    "recruiting": {
+      "eyebrow": "Hiring?",
+      "title": "Résumé and career",
+      "note": "From junior to Tech Lead in 2 years"
+    },
+    "project": {
+      "eyebrow": "Have a project?",
+      "title": "Message me on WhatsApp",
+      "note": "Reply within 24h"
+    }
   },
-  "stats": [
-    { "big": "Since 2023", "label": "building systems" },
-    { "big": "Idea → Production", "label": "full cycle, solo" },
-    { "big": "Angular · React", "label": "core stack" }
-  ],
-  "stack": {
-    "label": "Technologies I master",
-    "groups": {
-      "frontend": "Front-end",
-      "backend": "Back-end & Data",
-      "infra": "Infra & DevOps",
-      "design": "Design"
+  "turns": {
+    "title": "One front-end developer, two shifts.",
+    "day": {
+      "hours": "9am – 6pm",
+      "eyebrow": "On the clock",
+      "title": "Front-end Tech Lead at G2 Tecnologia",
+      "body": "I lead the front end of enterprise platforms: design system, micro-frontends and product teams.",
+      "resume": "Download résumé",
+      "linkedin": "LinkedIn"
+    },
+    "night": {
+      "hours": "6pm onwards",
+      "eyebrow": "Off the clock",
+      "title": "Side projects and custom freelance work",
+      "body": "Systems from scratch, AI automation and interfaces that replace spreadsheets. One person from Figma to deploy.",
+      "whatsapp": "Message me on WhatsApp",
+      "services": "What I do"
+    }
+  },
+  "work": {
+    "title": "Projects and case studies",
+    "note": "Real cases, with names, data and screens changed for confidentiality.",
+    "prev": "Previous project",
+    "next": "Next project",
+    "caseStudy": "Case study",
+    "site": "Site",
+    "github": "GitHub",
+    "private": "Private code",
+    "stack": "Stack",
+    "imageAlt": "Illustration for the project {title}",
+    "items": {
+      "plataforma-unificada": {
+        "meta": "Enterprise software · Tech Lead",
+        "title": "One platform for three products",
+        "desc": "Three products unified into one platform, with a shared design system and modules that ship independently."
+      },
+      "notas-fiscais-ia": {
+        "meta": "Tax · Front-end + AI",
+        "title": "Invoices that read themselves",
+        "desc": "OCR and a fine-tuned language model read electronic invoices and deliver the line items ready for review."
+      },
+      "portal-b2b-sap": {
+        "meta": "B2B · Front-end",
+        "title": "Goodbye, sign-up spreadsheet",
+        "desc": "A B2B customer onboarding portal integrated with SAP, with a guided flow and real-time validation."
+      }
     }
   },
   "services": {
-    "title": "How I can help you",
-    "subtitle": "Click a service to see the detail. From idea to delivery — no middlemen.",
-    "items": [
-      {
-        "num": "01",
-        "title": "Systems from scratch",
-        "detail": "I design and build complete corporate systems — from architecture to deploy. You don't need to hire a designer, a dev and an integrator separately: I handle the whole cycle.",
-        "deliver": "Delivered: a tested, documented system in production."
+    "title": "Web development services",
+    "items": {
+      "web-systems": {
+        "title": "Web system development",
+        "desc": "Custom systems from architecture to deploy, without hiring a designer, a developer and an integrator separately."
       },
-      {
-        "num": "02",
-        "title": "AI automation",
-        "detail": "I integrate AI (OCR, GPT) to remove repetitive tasks — reading documents, filling data, classifying. What takes hours today starts running on its own.",
-        "deliver": "Delivered: an automated flow with measurable time saved."
+      "ai-automation": {
+        "title": "Process automation with AI",
+        "desc": "OCR and LLMs to remove repetitive work: reading documents, filling in data and classification."
       },
-      {
-        "num": "03",
-        "title": "Complex interfaces",
-        "detail": "I take dense, confusing screens — including SAP integrations — and turn them into fast, clear, easy-to-operate interfaces without losing any function.",
-        "deliver": "Delivered: a refactored, faster interface."
+      "complex-ui": {
+        "title": "UI/UX for complex systems",
+        "desc": "Dense, confusing screens, including SAP-integrated ones, become fast interfaces that are easy to operate."
       },
-      {
-        "num": "04",
-        "title": "Scalable architecture",
-        "detail": "I write clean, tested (TDD) and documented code, built to grow with your business without turning into a snowball of rework.",
-        "deliver": "Delivered: a solid base that handles growth."
+      "design-systems": {
+        "title": "Design systems",
+        "desc": "Component libraries in React and Angular, with tokens and tests, so several products speak the same language."
       }
-    ]
-  },
-  "work": {
-    "title": "Selected work",
-    "cta": "View all projects",
-    "projects": [
-      {
-        "shot": "project image",
-        "year": "2024",
-        "name": "Operations Management System",
-        "desc": "Automated a fully manual flow, cutting the operational cycle and freeing the team for what matters.",
-        "tags": ["Angular", "AI Automation"]
-      },
-      {
-        "shot": "project image",
-        "year": "2024",
-        "name": "Corporate Portal",
-        "desc": "A unified interface for data scattered across spreadsheets, focused on performance and clarity.",
-        "tags": ["React", "TypeScript"]
-      },
-      {
-        "shot": "project image",
-        "year": "2023",
-        "name": "SAP Flow Refactor",
-        "desc": "Redesigned a critical SAP screen into a modern experience that's much faster to operate.",
-        "tags": ["Angular", "UX"]
-      }
-    ]
+    }
   },
   "process": {
-    "title": "How I work",
+    "title": "How a project with me works",
+    "subtitle": "You talk to the person who designs and codes, from first contact to delivery.",
     "steps": [
       {
-        "num": "01",
-        "title": "Discovery",
-        "desc": "I understand the real problem and its business impact before writing any code."
+        "when": "Within 24h",
+        "title": "Conversation",
+        "desc": "You describe the problem on WhatsApp. I reply with questions and a first idea for a solution."
       },
       {
-        "num": "02",
-        "title": "Prototype",
-        "desc": "I validate the solution in Figma to align expectations early and avoid rework."
+        "when": "Before starting",
+        "title": "Proposal",
+        "desc": "Scope, timeline and price in writing. I only start once you approve."
       },
       {
-        "num": "03",
-        "title": "Development",
-        "desc": "Clean, tested, performant code — Angular or React + TypeScript."
+        "when": "Weekly deliveries",
+        "title": "Design and code",
+        "desc": "First the screens in Figma for you to validate, then development, with versions for you to test."
       },
       {
-        "num": "04",
-        "title": "Integration & Deploy",
-        "desc": "I integrate external services, deploy, and keep an eye on the solution in production."
+        "when": "After launch",
+        "title": "Delivery and support",
+        "desc": "I publish, hand over the code and documentation, and stay available for adjustments."
       }
     ]
   },
-  "about": {
-    "label": "About me",
-    "title": "Turning complex problems into systems that work and scale.",
-    "body": "Since 2023 I've built corporate systems that shorten operational cycles and make people's work easier. When I take on a request, I don't just ship code — I ship the complete solution. Degree in Systems Analysis and Development.",
-    "diffs": [
-      { "n": "1", "t": "I design and build systems from scratch, from design to implementation." },
-      { "n": "2", "t": "Real experience with AI automation (Azure OCR, GPT via Groq LPU)." },
-      { "n": "3", "t": "Product mindset: I think about user flow, performance and maintainability." }
-    ]
+  "experience": {
+    "title": "Experience: from junior to Tech Lead in two years.",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "tabsLabel": "Career",
+    "tabs": {
+      "work": "Work experience",
+      "education": "Education",
+      "certificates": "Certifications"
+    },
+    "kinds": {
+      "job": "Job",
+      "internship": "Internship",
+      "education": "Studies",
+      "certificate": "Certificate"
+    },
+    "viewCertificate": "View certificate"
   },
-  "contact": {
-    "title": "Let's bring your project to life.",
-    "subtitle": "Got an idea or a process that needs fixing? Send me a message — I reply fast and to the point.",
-    "cta": "Send a message",
-    "email": "contato@santicode.com.br"
+  "cta": {
+    "title": "Shall we talk about your role or project?",
+    "subtitle": "I reply within 24h on WhatsApp or LinkedIn.",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
   },
   "footer": {
-    "role": "Front-End Developer"
-  }
+    "copyright": "© {year} Lucas Santiago · São Paulo, Brazil"
+  },
+  "external": "opens in a new tab"
 }
