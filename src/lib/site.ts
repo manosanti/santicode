@@ -18,9 +18,9 @@ export const SITE_URL = (
 export const COMPANY = {
   name: "santicode",
   tagline: "Sites, lojas virtuais e sistemas pra comércio.",
-  whatsapp: "https://wa.me/5511980491434",
+  whatsapp: "https://wa.me/5511939212463",
   /** Display form of the WhatsApp number. */
-  phone: "(11) 98049-1434",
+  phone: "(11) 93921-2463",
   email: null as string | null,
   cnpj: null as string | null,
   /** E.g. "Seg a sex, 9h às 18h". */
@@ -42,6 +42,9 @@ export const whatsappLink = (message: string) =>
 /** Résumé owner (/curriculo only; the home speaks as the company). */
 export const AUTHOR_NAME = "Lucas Santiago";
 export const AUTHOR = {
+  /** Personal number: recruiters should not land on the company's WhatsApp. */
+  whatsapp: "https://wa.me/5511980491434",
+  phone: "(11) 98049-1434",
   github: "https://github.com/manosanti",
   linkedin: "https://www.linkedin.com/in/santiagolucas1/",
 } as const;
@@ -149,7 +152,7 @@ export function buildJsonLd(services: { title: string; description: string }[]) 
         description: DESCRIPTION,
         contactPoint: {
           "@type": "ContactPoint",
-          telephone: "+5511980491434",
+          telephone: "+5511939212463",
           contactType: "sales",
           areaServed: "BR",
           availableLanguage: "pt-BR",

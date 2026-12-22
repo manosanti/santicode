@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n";
 import type { MonthYear } from "@/lib/dates";
-import { AUTHOR, AUTHOR_NAME, COMPANY } from "@/lib/site";
+import { AUTHOR, AUTHOR_NAME } from "@/lib/site";
 
 /**
  * /curriculo content. pt-BR is verbatim from the design (Curriculo.dc.html).
@@ -93,7 +93,7 @@ function contacts(location: string, phone: string): ResumeContact[] {
   return [
     { label: location },
     { label: EMAIL, href: `mailto:${EMAIL}` },
-    { label: phone, href: COMPANY.whatsapp },
+    { label: phone, href: AUTHOR.whatsapp },
     { label: displayUrl(AUTHOR.linkedin), href: AUTHOR.linkedin },
     { label: displayUrl(AUTHOR.github), href: AUTHOR.github },
   ];
@@ -121,7 +121,7 @@ const ptBR: Resume = {
   name: AUTHOR_NAME,
   headline: "Desenvolvedor Front-end Pleno",
   photo: PHOTO,
-  contacts: contacts("São Paulo, SP", COMPANY.phone),
+  contacts: contacts("São Paulo, SP", AUTHOR.phone),
   summary:
     "Desenvolvedor front-end com três anos de experiência, de estagiário a Pleno. Na G2 Tecnologia, cuido do front de plataformas corporativas, do design no Figma até a produção, com React, Next.js e Angular. Experiência com design systems, micro-frontends, integrações com SAP e automações com OCR e LLMs.",
   jobs: [
@@ -215,7 +215,7 @@ const en: Resume = {
   name: AUTHOR_NAME,
   headline: "Mid-level Front-end Developer",
   photo: PHOTO,
-  contacts: contacts("São Paulo, Brazil", `+55 ${COMPANY.phone}`),
+  contacts: contacts("São Paulo, Brazil", `+55 ${AUTHOR.phone}`),
   summary:
     "Front-end developer with three years of experience, from intern to mid-level. At G2 Tecnologia I work on the front end of enterprise platforms, taking products from design in Figma to production with React, Next.js and Angular. Experienced with design systems, micro-frontends, SAP integrations and OCR and LLM automation.",
   jobs: [
