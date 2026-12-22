@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import type { Locale } from "@/i18n";
 
 /**
  * Central SEO / site configuration.
@@ -39,16 +38,6 @@ export const COMPANY = {
 export const whatsappLink = (message: string) =>
   `${COMPANY.whatsapp}?text=${encodeURIComponent(message)}`;
 
-/** Résumé owner (/curriculo only; the home speaks as the company). */
-export const AUTHOR_NAME = "Lucas Santiago";
-export const AUTHOR = {
-  /** Personal number: recruiters should not land on the company's WhatsApp. */
-  whatsapp: "https://wa.me/5511980491434",
-  phone: "(11) 98049-1434",
-  github: "https://github.com/manosanti",
-  linkedin: "https://www.linkedin.com/in/santiagolucas1/",
-} as const;
-
 /** Share image (1200×630). */
 const OG_IMAGE = {
   url: "/images/marca/compartilhamento.png",
@@ -61,15 +50,10 @@ const TITLE = "santicode | Sites, lojas virtuais e sistemas para comércio";
 const DESCRIPTION =
   "Criação de sites, landing pages, lojas virtuais e sistemas sob medida para comércio. Veja os projetos funcionando e peça seu orçamento pelo WhatsApp.";
 
-const OG_LOCALE: Record<Locale, string> = {
-  "pt-BR": "pt_BR",
-  en: "en_US",
-};
-
-/** Root metadata: the home, and the defaults for every other page. */
+/** Site metadata. */
 export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: TITLE, template: `%s | ${COMPANY.name}` },
+  title: TITLE,
   description: DESCRIPTION,
   applicationName: COMPANY.name,
   creator: COMPANY.name,
@@ -77,7 +61,7 @@ export const rootMetadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    locale: OG_LOCALE["pt-BR"],
+    locale: "pt_BR",
     url: "/",
     siteName: COMPANY.name,
     title: TITLE,
@@ -103,37 +87,6 @@ export const rootMetadata: Metadata = {
   },
   formatDetection: { email: false, telephone: false },
 };
-
-/**
- * Metadata for a subpage (e.g. /curriculo). Metadata merges shallowly, so the
- * page's `openGraph`/`twitter` replace the root's, share image included.
- * The title is absolute, so it skips the root "%s | santicode" template.
- */
-export function buildPageMetadata(
-  locale: Locale,
-  page: { path: string; title: string; description: string },
-): Metadata {
-  return {
-    title: { absolute: page.title },
-    description: page.description,
-    alternates: { canonical: page.path },
-    openGraph: {
-      type: "website",
-      locale: OG_LOCALE[locale],
-      url: page.path,
-      siteName: COMPANY.name,
-      title: page.title,
-      description: page.description,
-      images: [OG_IMAGE],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: page.title,
-      description: page.description,
-      images: [OG_IMAGE],
-    },
-  };
-}
 
 /** Organization + WebSite structured data for the home. */
 export function buildJsonLd(services: { title: string; description: string }[]) {

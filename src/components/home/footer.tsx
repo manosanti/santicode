@@ -77,7 +77,7 @@ export function Footer() {
   return (
     <footer className="bg-ink pt-[clamp(56px,7vw,96px)] pb-[clamp(28px,3vw,44px)] text-lg text-page">
       <Container>
-        <div className="grid gap-x-16 gap-y-12 min-[1000px]:grid-cols-[1fr_2fr]">
+        <div className="grid gap-x-16 gap-y-12 min-[1200px]:grid-cols-[1fr_2fr]">
           <div>
             <p className="max-w-[380px] text-[28px] font-semibold leading-[1.15] tracking-[-0.03em]">{COMPANY.tagline}</p>
             {SOCIAL_LINKS.length > 0 && (
