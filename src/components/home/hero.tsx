@@ -14,12 +14,12 @@ const LINKS = [
   { href: "#perguntas", label: "Perguntas" },
 ];
 
-/** Dark header: menu, headline and the 3D arrow. */
-export function Hero() {
+/** Menu bar. Follows the visitor down the page. */
+export function Navbar() {
   return (
-    <header id="topo" className="bg-ink pb-[150px] text-page">
-      <Container className="relative">
-        <nav aria-label="Principal" className="relative z-20 flex items-center justify-between gap-4 py-6">
+    <header className="sticky top-0 z-50 bg-ink text-page">
+      <Container>
+        <nav aria-label="Principal" className="flex items-center justify-between gap-4 py-3 min-[900px]:py-4">
           <a href="#topo" aria-label={`${COMPANY.name}, início`}>
             <Logo className="h-7 w-auto min-[900px]:h-8" />
           </a>
@@ -36,7 +36,16 @@ export function Hero() {
             WhatsApp
           </ActionLink>
         </nav>
+      </Container>
+    </header>
+  );
+}
 
+/** Headline and the 3D arrow. */
+export function Hero() {
+  return (
+    <section className="bg-ink pb-[150px] text-page">
+      <Container className="relative">
         <Image
           src="/images/marca/seta.webp"
           alt=""
@@ -44,7 +53,7 @@ export function Hero() {
           height={1095}
           preload
           sizes="(min-width: 900px) min(42vw, 620px), 50vw"
-          className="-mb-[26px] ml-auto block h-auto w-1/2 min-[900px]:absolute min-[900px]:top-28 min-[900px]:-right-12 min-[900px]:mb-0 min-[900px]:w-[min(42vw,620px)]"
+          className="-mb-[26px] ml-auto block h-auto w-1/2 min-[900px]:absolute min-[900px]:top-3.5 min-[900px]:-right-12 min-[900px]:mb-0 min-[900px]:w-[min(42vw,620px)]"
         />
 
         <div className="relative z-10 max-w-[860px] pt-[clamp(32px,7vw,104px)]">
@@ -64,7 +73,7 @@ export function Hero() {
           </div>
         </div>
       </Container>
-    </header>
+    </section>
   );
 }
 

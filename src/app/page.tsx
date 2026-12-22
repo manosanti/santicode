@@ -1,5 +1,5 @@
 import { ContactCta, Footer } from "@/components/home/footer";
-import { Facts, Hero } from "@/components/home/hero";
+import { Facts, Hero, Navbar } from "@/components/home/hero";
 import { Industries } from "@/components/home/industries";
 import { Projects } from "@/components/home/projects";
 import { Questions } from "@/components/home/questions";
@@ -11,15 +11,16 @@ import { buildJsonLd } from "@/lib/site";
 
 export default function Home() {
   return (
-    <div className="overflow-x-clip text-lg leading-normal">
+    <div id="topo" className="overflow-x-clip text-lg leading-normal">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(buildJsonLd(SERVICES)).replace(/</g, "\\u003c"),
         }}
       />
-      <Hero />
+      <Navbar />
       <main>
+        <Hero />
         <Facts />
         <Projects />
         <Industries />
