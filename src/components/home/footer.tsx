@@ -96,9 +96,9 @@ export function Footer() {
               </ul>
             )}
           </div>
-          <div className="grid grid-cols-2 gap-x-7 gap-y-9 min-[700px]:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-7 gap-y-9 min-[700px]:grid-cols-[1fr_1fr_auto_auto]">
             {COLUMNS.map(({ title, links }) => (
-              <div key={title}>
+              <div key={title} className="last:col-span-full min-[700px]:last:col-span-1">
                 <h2 className="mb-3.5 font-semibold text-accent">{title}</h2>
                 <ul>
                   {links.map(({ href, label }, i) => (

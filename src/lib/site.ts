@@ -21,13 +21,13 @@ export const COMPANY = {
   whatsapp: "https://wa.me/5511939212463",
   /** Display form of the WhatsApp number. */
   phone: "(11) 93921-2463",
-  email: null as string | null,
+  email: "santicode.contato@gmail.com" as string | null,
   cnpj: null as string | null,
   /** E.g. "Seg a sex, 9h às 18h". */
   hours: "Seg a sex, 9h às 19h. Sáb, 9h às 13h" as string | null,
   city: "São Paulo, SP",
   social: {
-    instagram: null as string | null,
+    instagram: "https://www.instagram.com/santicode.com.br/" as string | null,
     linkedin: null as string | null,
     youtube: null as string | null,
     /** Public URL of the Google Business Profile. */
