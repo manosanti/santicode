@@ -8,6 +8,8 @@ export interface Review {
   text: string;
   author: string;
   business: string;
+  /** Link to this review: on Google Maps, the ⋮ menu of the review > "Compartilhar avaliação". */
+  url: string;
 }
 
 const MIN_REVIEWS = 3;

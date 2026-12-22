@@ -198,3 +198,14 @@
     transition: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Sticky menu: keeps focused elements out from under the bar. Sections already
+   have a large top padding, so their anchors give most of that space back.
+   ------------------------------------------------------------------------ */
+html:has(#topo) {
+  scroll-padding-top: 82px;
+}
+main [id] {
+  scroll-margin-top: -72px;
+}
