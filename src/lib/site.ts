@@ -24,14 +24,14 @@ export const COMPANY = {
   email: null as string | null,
   cnpj: null as string | null,
   /** E.g. "Seg a sex, 9h às 18h". */
-  hours: null as string | null,
+  hours: "Seg a sex, 9h às 19h. Sáb, 9h às 13h" as string | null,
   city: "São Paulo, SP",
   social: {
     instagram: null as string | null,
     linkedin: null as string | null,
     youtube: null as string | null,
     /** Public URL of the Google Business Profile. */
-    google: null as string | null,
+    google: "https://maps.google.com/maps?cid=14764611286274245242" as string | null,
   },
 };
 
