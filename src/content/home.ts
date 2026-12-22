@@ -1,19 +1,15 @@
 import {
-  Boxes,
   CakeSlice,
-  Clock,
   CodeXml,
   CreditCard,
   FileChartColumn,
   FileText,
   Globe,
   Hammer,
-  KeyRound,
   Link,
   MessageCircle,
   Package,
   PenLine,
-  RefreshCw,
   Rocket,
   ShieldCheck,
   Smartphone,
@@ -29,12 +25,14 @@ interface IconText {
   text: string;
 }
 
-export const FACTS: { icon: LucideIcon; title: string; note: string }[] = [
-  { icon: Boxes, title: "4 sistemas", note: "criados do zero" },
-  { icon: Clock, title: "Até 24h", note: "para a primeira resposta" },
-  { icon: RefreshCw, title: "Semanal", note: "versão nova pra testar" },
-  { icon: KeyRound, title: "100% seu", note: "código e acessos" },
-];
+export const FACTS = [
+  { id: "systems", title: "4 sistemas", note: "criados do zero" },
+  { id: "reply", title: "Até 24h", note: "para a primeira resposta" },
+  { id: "weekly", title: "Semanal", note: "versão nova pra testar" },
+  { id: "ownership", title: "100% seu", note: "código e acessos" },
+] as const;
+
+export type FactId = (typeof FACTS)[number]["id"];
 
 /** Each row opens the carousel on the matching project (see ProjectId). */
 export const INDUSTRIES = [

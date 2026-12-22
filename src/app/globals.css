@@ -22,6 +22,7 @@
 
   --color-coal: #2f3034;
   --color-sand: #e4e1d7;
+  --color-tint: #ece8dc;
   --color-whatsapp: #25d366;
   --color-whatsapp-ink: #128c4b;
 
@@ -196,5 +197,168 @@
   .action-icon svg,
   .stage-track {
     transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Sticky menu: keeps focused elements out from under the bar. Sections already
+   have a large top padding, so their anchors give most of that space back.
+   ------------------------------------------------------------------------ */
+html:has(#topo) {
+  scroll-padding-top: 82px;
+}
+main [id] {
+  scroll-margin-top: -72px;
+}
+
+/* ---------------------------------------------------------------------------
+   Drawings on the home: fact cards, cursor on the projects title, steps path.
+   ------------------------------------------------------------------------ */
+.fact,
+.fact-app,
+.fact-key {
+  transition: transform 0.35s var(--ease-out-soft);
+}
+.fact-app,
+.fact-check,
+.fact-key {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.fact:hover {
+  transform: translateY(-6px);
+}
+.fact:hover .fact-app:nth-child(1) {
+  transform: translate(-5px, -4px) rotate(-6deg);
+}
+.fact:hover .fact-app:nth-child(2) {
+  transform: translateY(-10px);
+}
+.fact:hover .fact-app:nth-child(3) {
+  transform: translateY(6px);
+}
+.fact:hover .fact-app:nth-child(4) {
+  transform: translate(5px, -5px) rotate(7deg);
+}
+.fact:hover .fact-key {
+  transform: rotate(-16deg);
+}
+
+.step {
+  position: relative;
+}
+.step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 74px;
+  bottom: 10px;
+  left: 30px;
+  border-left: 4px dashed #cdc8b8;
+}
+.step:last-child > :first-child {
+  background: var(--ink);
+  color: var(--accent);
+}
+@media (width >= 900px) {
+  .step:not(:last-child)::before {
+    top: 30px;
+    right: -14px;
+    bottom: auto;
+    left: 78px;
+    border-top: 4px dashed #cdc8b8;
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fact-dot {
+    animation: fact-dot 1.1s ease-in-out 3;
+  }
+  .fact-dot:nth-of-type(2) {
+    animation-delay: 0.14s;
+  }
+  .fact-dot:nth-of-type(3) {
+    animation-delay: 0.28s;
+  }
+  .fact:hover .fact-dot {
+    animation-name: fact-dot-hover;
+    animation-iteration-count: infinite;
+  }
+  .fact-check {
+    animation: fact-check 0.5s var(--ease-out-soft) 0.3s backwards;
+  }
+  g:nth-child(2) > .fact-check {
+    animation-delay: 0.6s;
+  }
+  g:nth-child(3) > .fact-check {
+    animation-delay: 0.9s;
+  }
+  .fact:hover .fact-check {
+    animation-name: fact-check-hover;
+  }
+  .cursor-tap {
+    animation: cursor-tap 4s ease-in-out infinite;
+  }
+  .cursor-spark {
+    animation: cursor-spark 4s ease-in-out infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fact,
+  .fact-app,
+  .fact-key {
+    transition: none;
+  }
+}
+
+/* The -hover copies restart the animation, since a new name is a new run. */
+@keyframes fact-dot {
+  30% {
+    transform: translateY(-7px);
+  }
+  60% {
+    transform: none;
+  }
+}
+@keyframes fact-dot-hover {
+  30% {
+    transform: translateY(-7px);
+  }
+  60% {
+    transform: none;
+  }
+}
+@keyframes fact-check {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.12);
+  }
+}
+@keyframes fact-check-hover {
+  0% {
+    transform: scale(0.4);
+  }
+  70% {
+    transform: scale(1.12);
+  }
+}
+@keyframes cursor-tap {
+  86%,
+  100% {
+    transform: none;
+  }
+  92% {
+    transform: translate(-5px, -5px);
+  }
+}
+@keyframes cursor-spark {
+  88%,
+  100% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 0;
   }
 }

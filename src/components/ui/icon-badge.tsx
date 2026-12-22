@@ -3,6 +3,7 @@ import type { LucideIcon } from "lucide-react";
 const SIZES = {
   sm: { box: "size-[34px] rounded-[10px]", icon: 18 },
   md: { box: "size-[42px] rounded-xl", icon: 22 },
+  xl: { box: "size-16 rounded-[20px]", icon: 28 },
   lg: { box: "size-[46px] rounded-2xl min-[900px]:size-14", icon: 28 },
 } as const;
 

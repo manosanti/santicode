@@ -1,4 +1,4 @@
-import { Star } from "lucide-react";
+import { ExternalLink, Star } from "lucide-react";
 import { ActionLink } from "@/components/ui/action-link";
 import { Container, SECTION, SectionTitle } from "@/components/ui/layout";
 import { RATING, REVIEWS, showReviews } from "@/content/reviews";
@@ -23,28 +23,39 @@ export function Reviews() {
           )}
         </div>
         <ul className="mt-11 grid gap-5 min-[900px]:grid-cols-3">
-          {REVIEWS.map(({ stars, text, author, business }) => (
-            <li key={author} className="flex flex-col gap-[18px] rounded-[22px] bg-surface p-7">
-              <span role="img" aria-label={`${stars} de 5 estrelas`} className="flex gap-1">
-                {Array.from({ length: 5 }, (_, i) => (
-                  <Star
-                    key={i}
-                    size={24}
-                    aria-hidden="true"
-                    className={i < stars ? "fill-accent text-accent" : "fill-line text-line"}
-                  />
-                ))}
-              </span>
-              <blockquote className="text-[21px] leading-[1.35]">{text}</blockquote>
-              <p className="mt-auto text-muted">
-                {author}, {business}
-              </p>
+          {REVIEWS.map(({ stars, text, author, business, url }) => (
+            <li key={url}>
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener"
+                className="group flex h-full flex-col gap-[18px] rounded-[22px] bg-surface p-7 transition-transform hover:-translate-y-1 motion-reduce:transition-none"
+              >
+                <span role="img" aria-label={`${stars} de 5 estrelas`} className="flex gap-1">
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <Star
+                      key={i}
+                      size={24}
+                      aria-hidden="true"
+                      className={i < stars ? "fill-accent text-accent" : "fill-line text-line"}
+                    />
+                  ))}
+                </span>
+                <span className="text-[21px] leading-[1.35]">{text}</span>
+                <span className="mt-auto text-muted">
+                  {author}, {business}
+                </span>
+                <span className="flex items-center gap-2 border-t border-line pt-4 font-semibold group-hover:underline">
+                  Ver no Google
+                  <ExternalLink size={18} strokeWidth={2.2} aria-hidden="true" />
+                </span>
+              </a>
             </li>
           ))}
         </ul>
         {COMPANY.social.google && (
           <ActionLink href={COMPANY.social.google} tone="ink" className="mt-8">
-            Ver perfil no Google
+            Ver todas no Google
           </ActionLink>
         )}
       </Container>
