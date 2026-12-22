@@ -14,7 +14,7 @@ export default async function CurriculoPage() {
   const locale = await getLocale();
 
   return (
-    <div className="min-h-dvh print:bg-white">
+    <div lang={locale} className="min-h-dvh print:bg-white">
       <Resume resume={getResume(locale)} locale={locale} />
     </div>
   );

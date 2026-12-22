@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n";
 import type { MonthYear } from "@/lib/dates";
-import { AUTHOR_NAME, SOCIALS } from "@/lib/site";
+import { AUTHOR, AUTHOR_NAME, COMPANY } from "@/lib/site";
 
 /**
  * /curriculo content. pt-BR is verbatim from the design (Curriculo.dc.html).
@@ -16,7 +16,6 @@ export interface ResumeRole {
 
 export interface ResumeJob {
   org: string;
-  /** Drives the timeline icon on the home (briefcase vs. backpack). */
   kind: "job" | "internship";
   logo: string;
   roles: ResumeRole[];
@@ -49,6 +48,7 @@ export interface Resume {
   labels: {
     back: string;
     download: string;
+    language: string;
     present: string;
     photoAlt: string;
     summary: string;
@@ -56,7 +56,7 @@ export interface Resume {
     education: string;
     languages: string;
     skills: string;
-    /** "Ensino superior" / "Técnico": timeline on the home; "(técnico)" here. */
+    /** "Ensino superior" / "Técnico": "(técnico)" here. */
     educationLevels: Record<ResumeEducation["level"], string>;
   };
   name: string;
@@ -93,21 +93,22 @@ function contacts(location: string, phone: string): ResumeContact[] {
   return [
     { label: location },
     { label: EMAIL, href: `mailto:${EMAIL}` },
-    { label: phone, href: SOCIALS.whatsapp },
-    { label: displayUrl(SOCIALS.linkedin), href: SOCIALS.linkedin },
-    { label: displayUrl(SOCIALS.github), href: SOCIALS.github },
+    { label: phone, href: COMPANY.whatsapp },
+    { label: displayUrl(AUTHOR.linkedin), href: AUTHOR.linkedin },
+    { label: displayUrl(AUTHOR.github), href: AUTHOR.github },
   ];
 }
 
 const ptBR: Resume = {
   meta: {
-    title: "Currículo | Lucas Santiago, Desenvolvedor Front-End e Tech Lead",
+    title: "Currículo | Lucas Santiago, Desenvolvedor Front-End Pleno",
     description:
-      "Currículo de Lucas Santiago: Tech Lead de front-end na G2 Tecnologia, React, Next.js, Angular e TypeScript. São Paulo, SP.",
+      "Currículo de Lucas Santiago: desenvolvedor front-end Pleno na G2 Tecnologia, React, Next.js, Angular e TypeScript. São Paulo, SP.",
   },
   labels: {
-    back: "Voltar ao portfólio",
+    back: "Voltar ao site",
     download: "Baixar PDF",
+    language: "Idioma",
     present: "atual",
     photoAlt: "Foto de Lucas Santiago",
     summary: "Resumo",
@@ -118,23 +119,23 @@ const ptBR: Resume = {
     educationLevels: { degree: "Ensino superior", technical: "Técnico" },
   },
   name: AUTHOR_NAME,
-  headline: "Desenvolvedor Front-end Pleno · Tech Lead",
+  headline: "Desenvolvedor Front-end Pleno",
   photo: PHOTO,
-  contacts: contacts("São Paulo, SP", SOCIALS.phone),
+  contacts: contacts("São Paulo, SP", COMPANY.phone),
   summary:
-    "Desenvolvedor front-end com três anos de experiência, de estagiário a Tech Lead. Lidero o front de plataformas corporativas na G2 Tecnologia, cuidando do design no Figma até a produção, com React, Next.js e Angular. Experiência com design systems, micro-frontends, integrações com SAP e automações com OCR e LLMs.",
+    "Desenvolvedor front-end com três anos de experiência, de estagiário a Pleno. Na G2 Tecnologia, cuido do front de plataformas corporativas, do design no Figma até a produção, com React, Next.js e Angular. Experiência com design systems, micro-frontends, integrações com SAP e automações com OCR e LLMs.",
   jobs: [
     {
       org: "G2 Tecnologia",
       kind: "job",
       logo: LOGOS.g2,
       roles: [
-        { title: "Desenvolvedor Front-end Pleno I · Tech Lead", start: "02/2026", end: null },
+        { title: "Desenvolvedor Front-end Pleno I", start: "02/2026", end: null },
         { title: "Desenvolvedor Front-end Jr II", start: "06/2025", end: "02/2026" },
         { title: "Desenvolvedor Front-end Jr.", start: "04/2024", end: "09/2025" },
       ],
       bullets: [
-        "Lidero o front-end de uma plataforma que unifica três produtos, com design system compartilhado em Storybook e micro-frontends em Next.js.",
+        "Cuido do front-end de uma plataforma que unifica três produtos, com design system compartilhado em Storybook e micro-frontends em Next.js.",
         "Desenvolvi a interface de leitura automática de notas fiscais com Azure OCR e LLM, entregando os itens prontos para conferência.",
         "Desenhei no Figma e construí em Angular 18 a plataforma interna de projetos, sprints, horas, contratos e chamados.",
         "Criei um portal de cadastro de clientes B2B integrado ao SAP, com fluxo guiado e validação em tempo real.",
@@ -194,13 +195,14 @@ const ptBR: Resume = {
 
 const en: Resume = {
   meta: {
-    title: "Résumé | Lucas Santiago, Front-End Developer and Tech Lead",
+    title: "Résumé | Lucas Santiago, Mid-Level Front-End Developer",
     description:
-      "Résumé of Lucas Santiago: front-end Tech Lead at G2 Tecnologia, working with React, Next.js, Angular and TypeScript. São Paulo, Brazil.",
+      "Résumé of Lucas Santiago: mid-level front-end developer at G2 Tecnologia, working with React, Next.js, Angular and TypeScript. São Paulo, Brazil.",
   },
   labels: {
-    back: "Back to portfolio",
+    back: "Back to site",
     download: "Download PDF",
+    language: "Language",
     present: "present",
     photoAlt: "Photo of Lucas Santiago",
     summary: "Summary",
@@ -211,23 +213,23 @@ const en: Resume = {
     educationLevels: { degree: "Higher education", technical: "Technical course" },
   },
   name: AUTHOR_NAME,
-  headline: "Mid-level Front-end Developer · Tech Lead",
+  headline: "Mid-level Front-end Developer",
   photo: PHOTO,
-  contacts: contacts("São Paulo, Brazil", `+55 ${SOCIALS.phone}`),
+  contacts: contacts("São Paulo, Brazil", `+55 ${COMPANY.phone}`),
   summary:
-    "Front-end developer with three years of experience, from intern to Tech Lead. I lead the front end of enterprise platforms at G2 Tecnologia, taking products from design in Figma to production with React, Next.js and Angular. Experienced with design systems, micro-frontends, SAP integrations and OCR and LLM automation.",
+    "Front-end developer with three years of experience, from intern to mid-level. At G2 Tecnologia I work on the front end of enterprise platforms, taking products from design in Figma to production with React, Next.js and Angular. Experienced with design systems, micro-frontends, SAP integrations and OCR and LLM automation.",
   jobs: [
     {
       org: "G2 Tecnologia",
       kind: "job",
       logo: LOGOS.g2,
       roles: [
-        { title: "Mid-level Front-end Developer I · Tech Lead", start: "02/2026", end: null },
+        { title: "Mid-level Front-end Developer I", start: "02/2026", end: null },
         { title: "Junior Front-end Developer II", start: "06/2025", end: "02/2026" },
         { title: "Junior Front-end Developer", start: "04/2024", end: "09/2025" },
       ],
       bullets: [
-        "Lead the front end of a platform that unifies three products, with a shared Storybook design system and Next.js micro-frontends.",
+        "Work on the front end of a platform that unifies three products, with a shared Storybook design system and Next.js micro-frontends.",
         "Built the interface for automatic invoice reading with Azure OCR and an LLM, delivering line items ready for review.",
         "Designed in Figma and built in Angular 18 the internal platform for projects, sprints, time tracking, contracts and support tickets.",
         "Built a B2B customer onboarding portal integrated with SAP, with a guided flow and real-time validation.",

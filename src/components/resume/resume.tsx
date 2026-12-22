@@ -5,6 +5,7 @@ import { ChevronLeft } from "lucide-react";
 import type { Locale } from "@/i18n";
 import type { Resume as ResumeContent, ResumeContact } from "@/content/resume";
 import { formatPeriod, spanOf, type MonthYear } from "@/lib/dates";
+import { LangSwitch } from "./lang-switch";
 import { PrintButton } from "./print-button";
 
 interface ResumeProps {
@@ -28,7 +29,10 @@ export function Resume({ resume, locale }: ResumeProps) {
           <ChevronLeft size={16} strokeWidth={2.2} aria-hidden="true" />
           {labels.back}
         </Link>
-        <PrintButton label={labels.download} />
+        <div className="flex items-center gap-3">
+          <LangSwitch locale={locale} label={labels.language} />
+          <PrintButton label={labels.download} />
+        </div>
       </nav>
 
       <main>
