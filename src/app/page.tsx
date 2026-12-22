@@ -1,5 +1,6 @@
 import { ContactCta, Footer } from "@/components/home/footer";
-import { Facts, Hero, Navbar } from "@/components/home/hero";
+import { Facts } from "@/components/home/facts";
+import { Hero, Navbar } from "@/components/home/hero";
 import { Industries } from "@/components/home/industries";
 import { Projects } from "@/components/home/projects";
 import { Questions } from "@/components/home/questions";

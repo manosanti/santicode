@@ -1,9 +1,7 @@
 import Image from "next/image";
 import { Logo } from "@/components/brand/logo";
 import { ActionLink } from "@/components/ui/action-link";
-import { IconBadge } from "@/components/ui/icon-badge";
 import { Container } from "@/components/ui/layout";
-import { FACTS } from "@/content/home";
 import { showReviews } from "@/content/reviews";
 import { COMPANY } from "@/lib/site";
 
@@ -72,32 +70,6 @@ export function Hero() {
             </ActionLink>
           </div>
         </div>
-      </Container>
-    </section>
-  );
-}
-
-/** Four facts overlapping the bottom edge of the hero. */
-export function Facts() {
-  return (
-    <section aria-label="Em resumo" className="relative z-10 -mt-[84px]">
-      <Container>
-        <ul className="grid grid-cols-2 gap-3.5 min-[900px]:grid-cols-4">
-          {FACTS.map(({ icon, title, note }) => (
-            <li
-              key={title}
-              className="flex flex-col justify-between gap-4 rounded-[18px] bg-surface p-[clamp(18px,1.7vw,24px)]"
-            >
-              <div className="flex flex-col items-start gap-3.5 min-[900px]:flex-row-reverse min-[900px]:items-center min-[900px]:justify-between min-[900px]:gap-2">
-                <IconBadge icon={icon} size="md" />
-                <strong className="whitespace-nowrap text-[clamp(25px,2.9vw,42px)] font-semibold leading-none tracking-[-0.035em]">
-                  {title}
-                </strong>
-              </div>
-              <span className="text-muted">{note}</span>
-            </li>
-          ))}
-        </ul>
       </Container>
     </section>
   );
