@@ -9,7 +9,8 @@ export function Industries() {
     <section id="pra-quem" className={SECTION}>
       <Container>
         <SectionTitle>Qual é o seu negócio?</SectionTitle>
-        <ul className="mt-10 border-t-2 border-ink">
+        <Awning />
+        <ul className="mt-3.5">
           {INDUSTRIES.map(({ icon, title, note, project }) => (
             <li key={project} className="border-b border-line">
               <a
@@ -34,5 +35,24 @@ export function Industries() {
         </ul>
       </Container>
     </section>
+  );
+}
+
+/** Shop awning over the list. Shows fewer stripes on small screens. */
+function Awning() {
+  return (
+    <div
+      aria-hidden="true"
+      className="mt-10 flex h-[46px] overflow-hidden rounded-t-[10px] border-t-12 border-ink min-[900px]:h-16"
+    >
+      {Array.from({ length: 23 }, (_, i) => (
+        <span
+          key={i}
+          className={`flex-1 rounded-b-full ${i % 2 === 0 ? "bg-accent" : "bg-surface"} ${
+            i > 8 ? "hidden min-[900px]:block" : ""
+          }`}
+        />
+      ))}
+    </div>
   );
 }

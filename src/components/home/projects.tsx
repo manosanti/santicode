@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type TouchEvent } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Moon, Sun } from "lucide-react";
+import { Symbol } from "@/components/brand/logo";
 import { ActionLink } from "@/components/ui/action-link";
 import { Container, SECTION } from "@/components/ui/layout";
 import {
@@ -64,7 +65,8 @@ export function Projects() {
   };
 
   return (
-    <section id="projetos" aria-labelledby="projetos-titulo" className={`relative ${SECTION}`}>
+    <section id="projetos" aria-labelledby="projetos-titulo" className={`relative isolate ${SECTION}`}>
+      <Symbol className="absolute top-10 right-[-6vw] -z-10 h-auto w-[max(56vw,420px)] text-tint" />
       {/* Hash targets. They can't be on the slides: the browser would scroll the track. */}
       {PROJECTS.map(({ id }) => (
         <span key={id} id={id} className="absolute top-0" />
@@ -76,7 +78,10 @@ export function Projects() {
             id="projetos-titulo"
             className="text-[clamp(50px,9.4vw,138px)] font-semibold leading-[.9] tracking-[-0.04em]"
           >
-            Pode mexer.
+            <span className="relative inline-block">
+              Pode mexer.
+              <Cursor />
+            </span>
           </h2>
           <p className="mt-[22px] text-[22px] leading-[1.4]">
             Sistemas da santicode, com dados de demonstração.
@@ -153,6 +158,21 @@ export function Projects() {
         </div>
       </Container>
     </section>
+  );
+}
+
+/** Cursor tapping the title: a hint that the demos respond. */
+function Cursor() {
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      aria-hidden="true"
+      strokeWidth="6"
+      className="absolute bottom-[-.24em] left-full size-[.62em] overflow-visible stroke-ink"
+    >
+      <path d="M22 4V14M4 22H14M9 9l7 7" strokeLinecap="round" className="cursor-spark" />
+      <path d="M28 28 90 51 62 62 51 90Z" strokeLinejoin="round" className="cursor-tap fill-accent" />
+    </svg>
   );
 }
 

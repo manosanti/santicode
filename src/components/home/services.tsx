@@ -8,7 +8,8 @@ import { SERVICES } from "@/content/home";
 
 export function Services() {
   return (
-    <section id="servicos" className={SECTION}>
+    <section id="servicos" className={`relative isolate ${SECTION}`}>
+      <Symbol className="absolute top-[clamp(24px,3vw,44px)] right-[-9vw] -z-10 h-auto w-[max(50vw,400px)] text-tint" />
       <Container>
         <SectionTitle>O que a gente faz</SectionTitle>
         <ul className="mt-12 grid gap-5 min-[900px]:grid-cols-3">
