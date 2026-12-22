@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
 // Bump this when the page content meaningfully changes.
-const LAST_MODIFIED = "2026-07-20";
+const LAST_MODIFIED = "2026-12-22";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -14,9 +14,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/curriculo`,
-      lastModified: "2026-11-10",
+      lastModified: LAST_MODIFIED,
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.5,
     },
   ];
 }

@@ -1,22 +1,19 @@
 import type { MetadataRoute } from "next";
-import { AUTHOR_NAME } from "@/lib/site";
+import { COMPANY } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${AUTHOR_NAME} — Portfolio`,
-    short_name: AUTHOR_NAME,
-    description:
-      "Desenvolvedor front-end e Tech Lead em São Paulo. Sistemas web, automações com IA e interfaces em React, Next.js e Angular.",
+    name: COMPANY.name,
+    short_name: COMPANY.name,
+    description: COMPANY.tagline,
     start_url: "/",
-    display: "standalone",
-    background_color: "#f5f3ee",
+    display: "browser",
+    background_color: "#17181a",
     theme_color: "#17181a",
     icons: [
-      {
-        src: "/favicon.ico",
-        sizes: "any",
-        type: "image/x-icon",
-      },
+      { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      { src: "/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 }
