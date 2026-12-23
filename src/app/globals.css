@@ -11,12 +11,10 @@
   --color-line: var(--line);
   --color-line-soft: var(--line-soft);
   --color-chip: var(--chip);
-  --color-track: var(--track);
 
   /* Yellow: brand, highlights and selection. Never as text on light. */
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
-  --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --color-accent-wash: var(--accent-wash);
 
@@ -42,18 +40,10 @@
   --line: #dcd8cc;
   --line-soft: #ece9e1;
   --chip: #f1efe8;
-  --track: #e8e5dc;
   --accent: #ffc800;
   --accent-strong: #f2bc00;
-  --accent-ink: #735500;
   --accent-soft: #ffd84d;
   --accent-wash: #fff1bf;
-}
-
-/* A4 sheet for "Baixar PDF" on /curriculo (window.print()). */
-@page {
-  size: A4;
-  margin: 14mm;
 }
 
 @layer base {
@@ -66,13 +56,6 @@
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
     text-wrap: pretty;
-  }
-
-  @media print {
-    html,
-    body {
-      background: #fff;
-    }
   }
 
   ::selection {

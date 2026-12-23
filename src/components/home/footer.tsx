@@ -77,7 +77,7 @@ export function Footer() {
   return (
     <footer className="bg-ink pt-[clamp(56px,7vw,96px)] pb-[clamp(28px,3vw,44px)] text-lg text-page">
       <Container>
-        <div className="grid gap-x-16 gap-y-12 min-[1000px]:grid-cols-[1fr_2fr]">
+        <div className="grid gap-x-16 gap-y-12 min-[1200px]:grid-cols-[1fr_2fr]">
           <div>
             <p className="max-w-[380px] text-[28px] font-semibold leading-[1.15] tracking-[-0.03em]">{COMPANY.tagline}</p>
             {SOCIAL_LINKS.length > 0 && (
@@ -96,9 +96,9 @@ export function Footer() {
               </ul>
             )}
           </div>
-          <div className="grid grid-cols-2 gap-x-7 gap-y-9 min-[700px]:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-7 gap-y-9 min-[700px]:grid-cols-[1fr_1fr_auto_auto]">
             {COLUMNS.map(({ title, links }) => (
-              <div key={title}>
+              <div key={title} className="last:col-span-full min-[700px]:last:col-span-1">
                 <h2 className="mb-3.5 font-semibold text-accent">{title}</h2>
                 <ul>
                   {links.map(({ href, label }, i) => (
