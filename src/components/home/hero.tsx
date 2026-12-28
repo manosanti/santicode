@@ -12,19 +12,19 @@ const LINKS = [
   { href: "#perguntas", label: "Perguntas" },
 ];
 
-/** Menu bar. Follows the visitor down the page. */
-export function Navbar() {
+/** Menu bar. Follows the visitor down the page. Outside the home, pass `home="/"` so the anchors lead back to it. */
+export function Navbar({ home = "" }: { home?: string }) {
   return (
     <header className="sticky top-0 z-50 bg-ink text-page">
       <Container>
         <nav aria-label="Principal" className="flex items-center justify-between gap-4 py-3 min-[900px]:py-4">
-          <a href="#topo" aria-label={`${COMPANY.name}, início`}>
+          <a href={`${home}#topo`} aria-label={`${COMPANY.name}, início`}>
             <Logo className="h-7 w-auto min-[900px]:h-8" />
           </a>
           <ul className="hidden gap-9 text-lg min-[900px]:flex">
             {LINKS.map(({ href, label }) => (
               <li key={href}>
-                <a href={href} className="block py-2.5 transition-colors hover:text-accent">
+                <a href={`${home}${href}`} className="block py-2.5 transition-colors hover:text-accent">
                   {label}
                 </a>
               </li>
