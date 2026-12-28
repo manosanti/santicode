@@ -44,6 +44,7 @@ const COLUMNS: { title: string; links: { href: string; label: ReactNode }[] }[] 
       { href: "#pra-quem", label: "Pra quem é" },
       ...(showReviews ? [{ href: "#avaliacoes", label: "Avaliações" }] : []),
       { href: "#perguntas", label: "Perguntas" },
+      { href: "/privacidade", label: "Privacidade" },
     ],
   },
   {
@@ -71,7 +72,8 @@ function IconLabel({ icon, children }: { icon: ReactNode; children: ReactNode })
   );
 }
 
-export function Footer() {
+/** Outside the home, pass `home="/"` so the anchors lead back to it. */
+export function Footer({ home = "" }: { home?: string }) {
   const year = new Date().getFullYear();
 
   return (
@@ -103,7 +105,7 @@ export function Footer() {
                 <ul>
                   {links.map(({ href, label }, i) => (
                     <li key={i}>
-                      <a href={href} className="inline-block py-[7px] transition-colors hover:text-accent">
+                      <a href={href.startsWith("#") ? `${home}${href}` : href} className="inline-block py-[7px] transition-colors hover:text-accent">
                         {label}
                       </a>
                     </li>
