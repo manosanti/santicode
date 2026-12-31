@@ -4,10 +4,11 @@ import type { Metadata } from "next";
  * Central SEO / site configuration.
  *
  * Override the production URL at deploy time with the NEXT_PUBLIC_SITE_URL
- * environment variable (e.g. on Vercel). Falls back to the canonical domain.
+ * environment variable (e.g. on Vercel). Falls back to the canonical domain,
+ * with www: the bare domain redirects to it.
  */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://santicode.com.br"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.santicode.com.br"
 ).replace(/\/$/, "");
 
 /**
@@ -27,6 +28,7 @@ export const COMPANY = {
   city: "São Paulo, SP",
   social: {
     instagram: "https://www.instagram.com/santicode.com.br/" as string | null,
+    tiktok: "https://www.tiktok.com/@santicode.com.br" as string | null,
     linkedin: null as string | null,
     youtube: null as string | null,
     /** Public URL of the Google Business Profile. */
@@ -59,6 +61,8 @@ export const rootMetadata: Metadata = {
   creator: COMPANY.name,
   publisher: COMPANY.name,
   alternates: { canonical: "/" },
+  /** Proves to Search Console that the site is ours. Removing it drops the access. */
+  verification: { google: "tS1ZT5sG5fRSaIpXUA8FqNIDjtVwgii9uJb23UDK9nA" },
   openGraph: {
     type: "website",
     locale: "pt_BR",
