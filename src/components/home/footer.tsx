@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Logo, Symbol } from "@/components/brand/logo";
-import { InstagramIcon, LinkedInIcon, YouTubeIcon } from "@/components/icons/brand";
+import { InstagramIcon, LinkedInIcon, TikTokIcon, YouTubeIcon } from "@/components/icons/brand";
 import { ActionLink } from "@/components/ui/action-link";
 import { Container } from "@/components/ui/layout";
 import { SERVICES } from "@/content/home";
@@ -30,6 +30,7 @@ export function ContactCta() {
 
 const SOCIAL_LINKS = [
   { label: "Instagram", href: COMPANY.social.instagram, icon: <InstagramIcon size={24} /> },
+  { label: "TikTok", href: COMPANY.social.tiktok, icon: <TikTokIcon size={24} /> },
   { label: "LinkedIn", href: COMPANY.social.linkedin, icon: <LinkedInIcon size={22} /> },
   { label: "YouTube", href: COMPANY.social.youtube, icon: <YouTubeIcon size={24} /> },
   { label: "Perfil no Google", href: COMPANY.social.google, icon: <MapPin size={24} aria-hidden="true" /> },

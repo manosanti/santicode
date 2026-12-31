@@ -28,6 +28,7 @@ export const COMPANY = {
   city: "São Paulo, SP",
   social: {
     instagram: "https://www.instagram.com/santicode.com.br/" as string | null,
+    tiktok: "https://www.tiktok.com/@santicode.com.br" as string | null,
     linkedin: null as string | null,
     youtube: null as string | null,
     /** Public URL of the Google Business Profile. */
