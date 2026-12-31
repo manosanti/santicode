@@ -65,16 +65,17 @@ function Hero() {
     <section className="relative overflow-hidden bg-accent">
       <Symbol className="absolute -bottom-[24%] -left-[12%] w-[min(80vw,900px)] text-accent-strong" />
       <Container className="relative grid items-center gap-x-10 min-[1000px]:grid-cols-[1fr_1.02fr]">
-        <div className="pt-[clamp(44px,7vw,104px)] min-[1000px]:pb-[clamp(56px,7vw,104px)]">
-          <h1 className="text-balance text-[clamp(52px,7.4vw,112px)] font-semibold leading-[.92] tracking-[-0.042em]">
+        {/* The price and the main button have to fit above the cookie notice, on phones and laptops. */}
+        <div className="pt-[clamp(32px,7vw,104px)] min-[1000px]:pt-[clamp(36px,4.2vw,88px)] min-[1000px]:pb-[clamp(56px,7vw,104px)]">
+          <h1 className="text-balance text-[min(13vw,max(52px,7.4vw))] font-semibold leading-[.92] tracking-[-0.042em] min-[1000px]:text-[clamp(48px,5.2vw,92px)]">
             Site de verdade, preço que cabe.
           </h1>
-          <p className="mt-7 max-w-[500px] text-[22px] leading-[1.4]">
+          <p className="mt-5 max-w-[500px] text-[19px] leading-[1.4] min-[500px]:mt-7 min-[500px]:text-[22px]">
             Uma página completa pro seu negócio por <strong className="font-semibold">{OFFER_PRICE}</strong>, em{" "}
             {OFFER_INSTALLMENTS}, ou {OFFER_CASH}. Não gostou da
             primeira versão, a gente devolve tudo.
           </p>
-          <div className="mt-9 flex flex-wrap gap-x-5 gap-y-4">
+          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-4 min-[500px]:mt-9">
             <ActionLink href={OFFER_LINK} tone="whatsappOnYellow">
               Quero o meu
             </ActionLink>
