@@ -40,9 +40,10 @@
 
 ## Por dentro
 
-- **Quase tudo sai pronto do servidor:** só o carrossel de projetos roda JavaScript próprio no navegador. O resto é Server Component.
+- **Quase tudo sai pronto do servidor:** só o carrossel de projetos e o aviso de cookies rodam JavaScript próprio no navegador. O resto é Server Component.
 - **Sem biblioteca de interface:** além de Next.js e React, a única dependência é o pacote de ícones.
 - **SEO:** sitemap, robots, manifest, imagem de compartilhamento e dados estruturados da empresa pro Google.
+- **Medição com permissão:** o Google Analytics só carrega depois que o visitante aceita, e só em santicode.com.br. Conta as visitas e os cliques no WhatsApp e no e-mail (`src/lib/analytics.ts`).
 - **Conteúdo separado da tela:** textos e projetos ficam em `src/content`, e os dados da empresa em `src/lib/site.ts`.
 - **Animação respeita quem prefere menos movimento** (`prefers-reduced-motion`).
 

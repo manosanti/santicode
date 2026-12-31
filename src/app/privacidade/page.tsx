@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { ConsentStatus } from "@/components/analytics";
 import { Footer } from "@/components/home/footer";
 import { Navbar } from "@/components/home/hero";
 import { Container } from "@/components/ui/layout";
@@ -52,6 +53,9 @@ export default function PrivacyPage() {
               )}
             </Row>
           ))}
+          <Row id="cookies" title="Cookies neste navegador">
+            <ConsentStatus />
+          </Row>
           <Row id="excluir" title="Ver, corrigir ou apagar">
             <p>
               Escreva pra <ContactLink /> com o assunto “Meus dados” e o número que você usou no WhatsApp. A gente confirma que o
