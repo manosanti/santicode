@@ -77,7 +77,7 @@ export const COMPARISON = [
   {
     topic: "Se não ficar bom",
     ai: "Você refaz o pedido até acertar",
-    us: "Não gostou da primeira versão, a gente devolve tudo",
+    us: "Não gostou da primeira versão, avisa em até 5 dias úteis e a gente devolve tudo",
   },
   {
     topic: "Se der problema",
@@ -96,7 +96,7 @@ export const SPEED_TEST_LINK = `https://pagespeed.web.dev/analysis?url=${encodeU
 export const OFFER_STEPS: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: MessageCircle, title: "Chama", text: "Conta o que você faz e manda as fotos que tiver." },
   { icon: ThumbsUp, title: "Fecha", text: "Paga em até 3x sem juros ou à vista com 5% de desconto. Aí a gente conversa sobre o site." },
-  { icon: Eye, title: "Vê a primeira versão", text: "Chega em até 5 dias úteis. Não gostou, a gente devolve tudo." },
+  { icon: Eye, title: "Vê a primeira versão", text: "Chega em até 5 dias úteis. Não gostou, avisa em até 5 dias úteis e a gente devolve tudo." },
   { icon: Rocket, title: "Vai pro ar", text: "Com os ajustes feitos, o site sai em até 10 dias úteis." },
 ];
 
@@ -108,7 +108,7 @@ export const OFFER_QUESTIONS = [
   },
   {
     question: "E se eu não gostar?",
-    answer: "Você vê a primeira versão em até 5 dias úteis. Se não gostar, a gente devolve tudo o que você pagou.",
+    answer: "Você vê a primeira versão em até 5 dias úteis e tem mais 5 pra responder. Se não gostar, a gente devolve tudo o que você pagou.",
   },
   {
     question: "Tem mensalidade?",
@@ -120,7 +120,7 @@ export const OFFER_QUESTIONS = [
   },
   {
     question: "E se eu quiser mudar alguma coisa?",
-    answer: "Tem uma rodada de ajustes incluída antes de ir pro ar, e 30 dias pra corrigir qualquer erro depois. Mudança nova, você sabe o valor antes de a gente mexer.",
+    answer: "Tem uma rodada de ajustes incluída antes de ir pro ar, e 90 dias pra corrigir qualquer erro depois. Mudança nova, você sabe o valor antes de a gente mexer.",
   },
   {
     question: "Vou ficar em primeiro no Google?",
