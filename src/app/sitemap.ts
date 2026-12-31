@@ -3,7 +3,7 @@ import { PRIVACY_UPDATED_AT } from "@/content/privacy";
 import { SITE_URL } from "@/lib/site";
 
 // Bump this when the page content meaningfully changes.
-const LAST_MODIFIED = "2026-12-22";
+const LAST_MODIFIED = "2026-12-30";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -12,6 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 1,
+    },
+    {
+      url: `${SITE_URL}/oferta`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
     {
       url: `${SITE_URL}/privacidade`,
