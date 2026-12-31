@@ -14,7 +14,7 @@ import {
   ThumbsUp,
   type LucideIcon,
 } from "lucide-react";
-import { whatsappLink } from "@/lib/site";
+import { SITE_URL, whatsappLink } from "@/lib/site";
 
 /** Copy of /oferta. Change the price here and it changes on the whole page. */
 export const OFFER_PRICE = "R$\u00a0699,90";
@@ -91,7 +91,7 @@ export const COMPARISON = [
   },
 ];
 
-export const SPEED_TEST_LINK = "https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fsanticode.com.br%2Foferta";
+export const SPEED_TEST_LINK = `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(`${SITE_URL}/oferta`)}`;
 
 export const OFFER_STEPS: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: MessageCircle, title: "Chama", text: "Conta o que você faz e manda as fotos que tiver." },
