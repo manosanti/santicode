@@ -18,7 +18,7 @@ export function ContactCta() {
           Bora tirar do papel?
         </h2>
         <p className="mt-6 mb-9 max-w-[460px] text-[22px] leading-[1.4]">
-          Conte o que você precisa. A primeira resposta chega em até 24h.
+          Conte o que você precisa. Chamou, a gente já responde.
         </p>
         <ActionLink href={COMPANY.whatsapp} tone="whatsappOnYellow">
           Chamar no WhatsApp

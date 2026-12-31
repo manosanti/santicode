@@ -27,7 +27,7 @@ interface IconText {
 
 export const FACTS = [
   { id: "systems", title: "4 sistemas", note: "criados do zero" },
-  { id: "reply", title: "Até 24h", note: "para a primeira resposta" },
+  { id: "reply", title: "Direto", note: "no WhatsApp, sem formulário" },
   { id: "weekly", title: "Semanal", note: "versão nova pra testar" },
   { id: "ownership", title: "100% seu", note: "código e acessos" },
 ] as const;
